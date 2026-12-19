@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Anson（安森）个人开发者产品手册：iWorkBench 桌面工作台与 iDeskTodo 跨端待办，覆盖复杂前端、UI 设计、后端、数据层与工程化交付。">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light">
+<title>Anson 安森 · 独立开发者产品手册</title>
+<style>
+:root{
+  --black:#000;
+  --white:#fff;
+  --gray:#f5f5f7;
+  --fg:#1d1d1f;
+  --secondary:#6e6e73;
+  --blue:#0071e3;
+  --blue-hover:#0077ed;
+  --line:rgba(0,0,0,.1);
+  --line-dark:rgba(255,255,255,.12);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --wrap:1120px;
+  --nav-h:48px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--nav-h) + 16px);
+}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--fg);
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  font-size:17px;
+  line-height:1.5;
+}
+svg{display:block}
+a{color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:999;
+  background:#fff;color:#000;padding:10px 18px;border-radius:0 0 12px 0;
+  font-size:14px;font-weight:600
+}
+.skip-link:focus{left:0}
+
+/* ---------- shell ---------- */
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.section{padding:132px 0;position:relative}
+.theme-light{background:var(--white);color:var(--fg)}
+.theme-gray{background:var(--gray);color:var(--fg)}
+.theme-dark{background:var(--black);color:var(--gray)}
+.theme-dark .eyebrow{color:#86868b}
+.eyebrow{
+  font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.01em;
+  color:var(--blue);margin-bottom:18px
+}
+.section-head{max-width:820px;margin-bottom:64px}
+.section-head--center{margin-left:auto;margin-right:auto;text-align:center}
+.display{
+  font-size:clamp(48px,7vw,96px);
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.05;
+  color:inherit;
+}
+.h2{
+  font-size:clamp(34px,4.6vw,64px);
+  font-weight:600;letter-spacing:-.03em;line-height:1.06
+}
+.h3{font-size:clamp(22px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.lead{
+  font-size:clamp(18px,1.9vw,24px);
+  line-height:1.44;letter-spacing:-.012em;
+  color:var(--secondary);font-weight:400
+}
+.theme-dark .lead{color:#a1a1a6}
+.body-text{font-size:17px;line-height:1.55;color:var(--secondary)}
+.theme-dark .body-text{color:#a1a1a6}
+.sub{margin-top:22px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border-radius:980px;padding:12px 25px;font-size:17px;line-height:1.3;
+  font-weight:400;text-decoration:none;border:1px solid transparent;
+  transition:background-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease);
+  cursor:pointer;background:none
+}
+.btn--primary{background:var(--blue);color:#fff}
+.btn--primary:hover{background:var(--blue-hover)}
+.btn--primary:active{transform:scale(.985)}
+.btn--text{color:var(--blue);padding:12px 6px}
+.btn--text:hover{text-decoration:underline;text-underline-offset:4px}
+.btn--ghost{border-color:rgba(255,255,255,.28);color:#f5f5f7}
+.btn--ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.btn--outline{border-color:rgba(0,0,0,.22);color:var(--fg)}
+.btn--outline:hover{border-color:rgba(0,0,0,.5)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:36px}
+.cta-row--center{justify-content:center}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  background:rgba(12,12,14,.62);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid transparent;
+  transition:height .35s var(--ease),background-color .35s var(--ease),border-color .35s var(--ease);
+  color:#f5f5f7;
+}
+.nav.is-scrolled{
+  height:42px;
+  background:rgba(12,12,14,.86);
+  border-bottom-color:rgba(255,255,255,.14);
+}
+.nav-inner{
+  max-width:var(--wrap);margin:0 auto;height:100%;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.brand{
+  font-size:15px;font-weight:600;letter-spacing:-.01em;color:#f5f5f7;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap
+}
+.brand-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--blue);
+  box-shadow:0 0 0 3px rgba(0,113,227,.18)
+}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{
+  font-size:12.5px;letter-spacing:.005em;color:#d2d2d7;text-decoration:none;
+  transition:color .2s ease;white-space:nowrap
+}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang{
+  display:flex;align-items:center;gap:2px;padding:2px;
+  border-radius:980px;background:rgba(255,255,255,.1)
+}
+.lang button{
+  border:0;background:none;color:#b9b9be;font-size:11.5px;line-height:1;
+  padding:5px 9px;border-radius:980px;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease;letter-spacing:.01em
+}
+.lang button:hover{color:#fff}
+.lang button[aria-pressed="true"]{background:#f5f5f7;color:#1d1d1f;font-weight:600}
+.nav-cta{
+  font-size:12.5px;color:#fff;text-decoration:none;padding:6px 15px;
+  border-radius:980px;background:var(--blue);
+  transition:background-color .2s ease;white-space:nowrap
+}
+.nav-cta:hover{background:var(--blue-hover)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(var(--nav-h) + 72px) 24px 96px;
+  background:var(--black);color:#f5f5f7;overflow:hidden;text-align:center
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(58% 46% at 50% 6%,rgba(0,113,227,.30),transparent 62%),
+    radial-gradient(46% 40% at 12% 78%,rgba(94,92,230,.22),transparent 66%),
+    radial-gradient(44% 38% at 88% 72%,rgba(0,180,216,.15),transparent 64%),
+    #000;
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:88px 88px;
+  -webkit-mask-image:radial-gradient(62% 52% at 50% 42%,#000,transparent 76%);
+  mask-image:radial-gradient(62% 52% at 50% 42%,#000,transparent 76%);
+}
+.hero-inner{position:relative;z-index:1;max-width:1000px}
+.hero .eyebrow{color:#8ab4ff;letter-spacing:.02em;font-size:15px;text-transform:none}
+.hero .display{
+  background:linear-gradient(180deg,#fff 8%,#c9c9d1 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-fill-color:transparent
+}
+.hero-sub{
+  margin:26px auto 0;max-width:720px;
+  font-size:clamp(18px,2.1vw,23px);line-height:1.45;letter-spacing:-.012em;
+  color:#a1a1a6
+}
+.hero .cta-row{justify-content:center;margin-top:40px}
+.hero .btn--text{color:#7fb2ff}
+.hero-stats{
+  position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:28px 64px;margin-top:76px;padding-top:34px;
+  border-top:1px solid rgba(255,255,255,.12);width:100%;max-width:820px
+}
+.hstat{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:120px}
+.hstat-n{
+  font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;
+  line-height:1;background:linear-gradient(180deg,#fff,#b8b8c0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent
+}
+.hstat-n small{font-size:.52em;font-weight:500;letter-spacing:0;margin-left:2px}
+.hstat-l{font-size:13px;color:#86868b;letter-spacing:.01em}
+.hero-scroll{
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6e6e73;
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1
+}
+.hero-scroll::after{
+  content:"";width:1px;height:26px;
+  background:linear-gradient(#6e6e73,transparent);
+  animation:scrollHint 2.2s var(--ease) infinite
+}
+@keyframes scrollHint{0%{opacity:.2;transform:scaleY(.4)}50%{opacity:1;transform:scaleY(1)}100%{opacity:.2;transform:scaleY(.4)}}
+
+/* ---------- claim ---------- */
+.claim-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.claim-card{
+  border-radius:26px;padding:44px 40px;
+  background:var(--gray);
+  display:flex;flex-direction:column;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)
+}
+.claim-card--dark{background:#101013;color:#f5f5f7}
+.claim-card--dark .claim-desc{color:#a1a1a6}
+.claim-card--dark .claim-list li{color:#d2d2d7;border-color:rgba(255,255,255,.1)}
+.claim-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.1)}
+.claim-tag{
+  align-self:flex-start;font-size:12px;letter-spacing:.02em;font-weight:600;
+  padding:5px 12px;border-radius:980px;background:rgba(0,113,227,.1);color:var(--blue);
+  margin-bottom:22px
+}
+.claim-card--dark .claim-tag{background:rgba(0,113,227,.2);color:#7fb2ff}
+.claim-title{font-size:clamp(23px,2.4vw,30px);font-weight:600;letter-spacing:-.022em;line-height:1.16}
+.claim-desc{margin-top:14px;font-size:16px;line-height:1.55;color:var(--secondary)}
+.claim-list{margin-top:auto;padding-top:26px;display:grid;gap:0}
+.claim-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:15px;line-height:1.4;padding:11px 0;color:var(--fg);
+  border-top:1px solid rgba(0,0,0,.08)
+}
+.claim-list li::before{
+  content:"";flex:0 0 auto;width:15px;height:15px;margin-top:2px;border-radius:50%;
+  background:var(--blue);
+  -webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.4 11.6 3 8.2l1.1-1.1 2.3 2.3 5.5-5.5L13 5Z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.4 11.6 3 8.2l1.1-1.1 2.3 2.3 5.5-5.5L13 5Z'/%3E%3C/svg%3E");
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
+}
+
+/* ---------- product one : iWorkBench ---------- */
+.prod-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.prod-title-row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.prod-version{
+  font-size:13px;font-weight:500;letter-spacing:.03em;
+  padding:4px 11px;border-radius:980px;
+  border:1px solid rgba(255,255,255,.2);color:#a1a1a6
+}
+.theme-light .prod-version,.theme-gray .prod-version{border-color:rgba(0,0,0,.14);color:var(--secondary)}
+.prod-lead{max-width:760px;margin-top:20px}
+
+.wb-frame{
+  margin-top:56px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#131316,#0b0b0d);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.02) inset
+}
+.wb-bar{
+  display:flex;align-items:center;gap:14px;padding:13px 18px;
+  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)
+}
+.wb-dots{display:flex;gap:7px}
+.wb-dots i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
+.wb-dots i:first-child{background:#4b4b50}
+.wb-title{font-size:12.5px;color:#8e8e93;letter-spacing:.01em}
+.wb-pill{
+  margin-left:auto;font-size:11px;letter-spacing:.02em;color:#9aa0a6;
+  padding:4px 10px;border-radius:980px;background:rgba(255,255,255,.07)
+}
+.wb-body{display:grid;grid-template-columns:186px 1fr;min-height:326px}
+.wb-side{padding:18px 14px;border-right:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.015)}
+.wb-side-t{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#6e6e73;margin-bottom:12px;padding-left:8px}
+.wb-node{
+  font-size:12.5px;color:#9d9da3;padding:8px 10px;border-radius:8px;
+  display:flex;align-items:center;gap:8px;line-height:1.3
+}
+.wb-node::before{content:"";width:5px;height:5px;border-radius:50%;background:#48484d;flex:0 0 auto}
+.wb-node.is-active{background:rgba(0,113,227,.18);color:#fff}
+.wb-node.is-active::before{background:#4aa3ff;box-shadow:0 0 8px #0071e3}
+.wb-canvas{padding:18px 20px 22px;overflow-x:auto}
+.wb-axis{display:grid;grid-template-columns:66px 1fr;margin-bottom:10px}
+.wb-axis-scale{display:grid;grid-template-columns:repeat(4,1fr);font-size:10px;color:#5e5e63;letter-spacing:.04em}
+.wb-axis-scale span:last-child{text-align:right}
+.wb-lane{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:0 0;margin-bottom:10px}
+.wb-lane-h{font-size:11.5px;color:#a1a1a6;display:flex;align-items:center;gap:7px}
+.avatar{
+  width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:600;color:#fff;letter-spacing:0
+}
+.avatar--a{background:linear-gradient(140deg,#3d7cf5,#1b4bd8)}
+.avatar--b{background:linear-gradient(140deg,#9a5cf5,#6a2fd8)}
+.avatar--c{background:linear-gradient(140deg,#28b6c4,#0d7f96)}
+.avatar--d{background:linear-gradient(140deg,#f5a13d,#d06c17)}
+.wb-track{
+  position:relative;height:42px;border-radius:10px;
+  background:rgba(255,255,255,.035);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)
+}
+.wb-track::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:25% 100%
+}
+.wb-chip{
+  position:absolute;top:7px;height:28px;
+  left:calc(var(--s) * 1% + 3px);
+  width:calc(var(--w) * 1% - 6px);
+  display:flex;align-items:center;gap:6px;
+  padding:0 10px;border-radius:7px;
+  font-size:11px;color:#e8e8ec;white-space:nowrap;overflow:hidden;
+  background:linear-gradient(180deg,rgba(0,113,227,.42),rgba(0,90,190,.28));
+  border:1px solid rgba(90,160,255,.45);
+  box-shadow:0 4px 14px rgba(0,60,140,.28)
+}
+.wb-chip--v{background:linear-gradient(180deg,rgba(120,90,235,.4),rgba(80,55,180,.26));border-color:rgba(150,125,255,.42)}
+.wb-chip--c{background:linear-gradient(180deg,rgba(30,170,190,.38),rgba(15,120,140,.26));border-color:rgba(70,200,220,.4)}
+.wb-chip--g{background:linear-gradient(180deg,rgba(60,175,110,.36),rgba(30,130,80,.26));border-color:rgba(90,210,140,.4)}
+.wb-chip b{font-weight:600;font-size:10.5px}
+.wb-chip span{color:rgba(255,255,255,.6);font-size:10px;margin-left:auto}
+
+.wb-features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.09);border-radius:20px;overflow:hidden;margin-top:26px}
+.wb-feature{background:#08080a;padding:30px 26px}
+.wb-feature h4{font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;color:#f5f5f7}
+.wb-feature p{font-size:13.5px;line-height:1.5;color:#8e8e93}
+.stack-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.stack-chip{
+  font-size:12.5px;padding:7px 13px;border-radius:980px;
+  border:1px solid rgba(255,255,255,.14);color:#c7c7cc;background:rgba(255,255,255,.03)
+}
+.eng-note{
+  margin-top:26px;padding:20px 24px;border-radius:16px;
+  background:rgba(0,113,227,.1);border:1px solid rgba(0,113,227,.28);
+  font-size:14px;line-height:1.55;color:#a8c8f0
+}
+.eng-note strong{color:#fff;font-weight:600}
+
+/* ---------- product two : iDeskTodo ---------- */
+.dt-stage{
+  display:grid;grid-template-columns:1.45fr .78fr;gap:26px;align-items:end;
+  margin-top:56px
+}
+.win{
+  border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 34px 80px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06)
+}
+.win-bar{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:#f6f6f8;border-bottom:1px solid rgba(0,0,0,.07)
+}
+.win-dots{display:flex;gap:6px}
+.win-dots i{width:9px;height:9px;border-radius:50%;background:#dcdce0}
+.win-dots i:first-child{background:#e6a3a0}
+.win-dots i:nth-child(2){background:#e6d3a0}
+.win-dots i:nth-child(3){background:#a9d3b0}
+.win-title{font-size:11.5px;color:#86868b;margin:0 auto;letter-spacing:.01em}
+.todo-wrap{display:grid;grid-template-columns:128px 1fr;min-height:346px}
+.todo-side{padding:18px 12px;background:#fbfbfd;border-right:1px solid rgba(0,0,0,.06)}
+.todo-side p{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a1a1a6;margin:0 0 10px 8px}
+.todo-side div{font-size:12px;color:#6e6e73;padding:7px 9px;border-radius:7px;display:flex;justify-content:space-between;align-items:center}
+.todo-side div.on{background:rgba(0,113,227,.09);color:#0071e3;font-weight:500}
+.todo-side em{font-style:normal;font-size:10.5px;color:#b0b0b5}
+.todo-list{padding:16px 18px}
+.todo-group{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6;margin:4px 0 10px}
+.todo{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 10px;border-radius:10px;
+  transition:background-color .2s ease
+}
+.todo:hover{background:#f5f5f7}
+.box{
+  width:15px;height:15px;border-radius:4.5px;flex:0 0 auto;margin-top:2px;
+  border:1.4px solid #c7c7cc;display:flex;align-items:center;justify-content:center
+}
+.todo.done .box{background:var(--blue);border-color:var(--blue)}
+.box svg{width:9px;height:9px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.todo.done .box svg{opacity:1}
+.todo-main{min-width:0;flex:1}
+.todo-t{font-size:13px;line-height:1.35;color:#1d1d1f}
+.todo.done .todo-t{color:#a1a1a6;text-decoration:line-through;text-decoration-color:#c7c7cc}
+.todo-m{font-size:10.5px;color:#a1a1a6;margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip-mini{font-size:9.5px;padding:2px 7px;border-radius:980px;background:#eef3fd;color:#0062c4}
+.chip-mini.amber{background:#fdf2e3;color:#a2650c}
+.chip-mini.violet{background:#f2eefc;color:#6136c4}
+.todo-date{font-size:10.5px;color:#b0b0b5;white-space:nowrap;margin-top:3px}
+
+.phone{
+  width:100%;max-width:270px;justify-self:center;
+  border-radius:40px;padding:9px;background:#16161a;
+  box-shadow:0 34px 70px rgba(0,0,0,.24),0 0 0 1px rgba(0,0,0,.5);
+  position:relative
+}
+.phone-screen{
+  border-radius:32px;overflow:hidden;position:relative;
+  background:
+    radial-gradient(120% 80% at 20% 0%,#1d3f6e 0%,transparent 55%),
+    radial-gradient(120% 80% at 90% 100%,#3a2350 0%,transparent 60%),
+    #0d0d12;
+  padding:34px 14px 20px;min-height:400px
+}
+.phone-notch{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:74px;height:20px;border-radius:980px;background:#16161a;z-index:2
+}
+.phone-status{
+  display:flex;justify-content:space-between;font-size:9.5px;color:#c7c7cc;
+  padding:0 4px 12px;letter-spacing:.02em
+}
+.phone-h{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#fff;margin-bottom:2px}
+.phone-sub{font-size:10.5px;color:#8e8e93;margin-bottom:14px}
+.gcard{
+  border-radius:16px;padding:12px 13px;margin-bottom:9px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 8px 22px rgba(0,0,0,.22)
+}
+.gcard-t{font-size:11.5px;color:#fff;line-height:1.35;display:flex;gap:7px;align-items:flex-start}
+.gdot{width:6px;height:6px;border-radius:50%;background:#4aa3ff;flex:0 0 auto;margin-top:5px;box-shadow:0 0 8px #0071e3}
+.gdot.v{background:#b18cff;box-shadow:0 0 8px #8a5cf5}
+.gdot.g{background:#4ad991;box-shadow:0 0 8px #2aa86a}
+.gcard-m{font-size:9.5px;color:rgba(255,255,255,.6);margin-top:6px;display:flex;justify-content:space-between}
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:9.5px;color:#a7e8c4;
+  background:rgba(42,168,106,.18);border:1px solid rgba(74,217,145,.3);
+  padding:4px 9px;border-radius:980px;margin-bottom:12px
+}
+.sync-pill i{width:5px;height:5px;border-radius:50%;background:#4ad991;box-shadow:0 0 8px #4ad991}
+.dt-features{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px;margin-top:56px}
+.dt-feature h4{font-size:15.5px;font-weight:600;margin-bottom:7px;letter-spacing:-.01em}
+.dt-feature p{font-size:13.5px;line-height:1.5;color:var(--secondary)}
+.dt-feature h4::before{
+  content:"";display:block;width:22px;height:2px;border-radius:2px;
+  background:var(--blue);margin-bottom:12px
+}
+
+/* ---------- bento matrix ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{
+  border-radius:24px;padding:34px 32px;background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.04),0 12px 30px rgba(0,0,0,.035);
+  border:1px solid rgba(0,0,0,.05);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+  display:flex;flex-direction:column;min-width:0
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(0,0,0,.09),0 2px 8px rgba(0,0,0,.05)}
+.card--wide{grid-column:span 4}
+.card--half{grid-column:span 2}
+.card--full{grid-column:span 6;flex-direction:row;align-items:center;gap:52px;background:#101013;color:#f5f5f7;border-color:rgba(255,255,255,.08)}
+.card-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(0,113,227,.1);margin-bottom:20px}
+.card-icon svg{width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card--full .card-icon{background:rgba(0,113,227,.22);margin-bottom:0}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.card p{margin-top:10px;font-size:14px;line-height:1.55;color:var(--secondary)}
+.card--full p{color:#a1a1a6;font-size:14.5px;max-width:560px}
+.card--full .card-body{min-width:0}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:20px}
+.tag{font-size:11.5px;padding:5px 11px;border-radius:980px;background:var(--gray);color:#48484d}
+.card--full .tag{background:rgba(255,255,255,.08);color:#c7c7cc}
+.card--full .tag-row{padding-top:0;margin-top:14px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto;flex:0 0 auto}
+.pipe span{font-size:11.5px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.07);color:#d2d2d7;white-space:nowrap}
+.pipe i{color:#5e5e63;font-style:normal;font-size:11px}
+
+/* ---------- service ---------- */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc-card{border-radius:24px;padding:38px 36px;background:var(--gray)}
+.svc-card--accent{background:#101013;color:#f5f5f7}
+.svc-card--accent .svc-item{color:#d2d2d7;border-color:rgba(255,255,255,.1)}
+.svc-card h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.svc-card p.svc-sub{font-size:13.5px;color:var(--secondary);margin-bottom:22px}
+.svc-card--accent p.svc-sub{color:#86868b}
+.svc-list li{
+  font-size:14.5px;line-height:1.4;padding:11px 0;border-top:1px solid rgba(0,0,0,.08);
+  display:flex;gap:10px;align-items:flex-start
+}
+.svc-list li:first-child{border-top:0}
+.svc-list li::before{content:"—";color:var(--blue);flex:0 0 auto;font-size:13px}
+.flow{margin-top:76px}
+.flow-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary);margin-bottom:26px}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,.09);border-radius:22px;overflow:hidden}
+.step{background:var(--white);padding:32px 30px;position:relative}
+.step-n{
+  font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--blue);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:rgba(0,113,227,.1);margin-bottom:16px
+}
+.step h4{font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:7px}
+.step p{font-size:13.5px;line-height:1.5;color:var(--secondary)}
+
+/* ---------- promise ---------- */
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.meters{display:grid;gap:26px}
+.meter-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:11px}
+.meter-label{font-size:14px;color:#d2d2d7}
+.meter-val{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;color:#fff}
+.meter-bar{height:5px;border-radius:980px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter-fill{
+  display:block;height:100%;width:0;border-radius:980px;
+  background:linear-gradient(90deg,#0071e3,#4aa3ff);
+  transition:width 1.25s var(--ease)
+}
+.meters-foot{font-size:12px;color:#6e6e73;margin-top:2px}
+.pr-list{display:grid;gap:0;margin-top:34px}
+.pr-list li{
+  font-size:14.5px;color:#d2d2d7;padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.1);display:flex;gap:10px
+}
+.pr-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:8px;flex:0 0 auto}
+
+/* ---------- closing cta ---------- */
+.final{
+  position:relative;overflow:hidden;text-align:center;
+  padding:150px 0 130px;background:var(--black);color:#f5f5f7
+}
+.final::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(52% 54% at 50% 0%,rgba(0,113,227,.28),transparent 66%)
+}
+.final-inner{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:0 24px}
+.final .display{font-size:clamp(40px,5.6vw,76px)}
+.final-sub{margin:26px auto 0;max-width:600px;font-size:18px;line-height:1.5;color:#a1a1a6}
+.tpl{
+  margin:44px auto 0;max-width:560px;text-align:left;
+  border-radius:18px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.045);padding:24px 26px;
+  display:none
+}
+.tpl.is-open{display:block}
+.tpl p{font-size:13.5px;line-height:1.85;color:#d2d2d7;white-space:pre-wrap;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tpl-hint{font-size:12px;color:#86868b;margin-top:14px}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,16px);
+  background:rgba(29,29,31,.94);color:#fff;font-size:13px;
+  padding:11px 20px;border-radius:980px;z-index:300;
+  opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+.foot{background:#000;color:#86868b;padding:34px 0;border-top:1px solid rgba(255,255,255,.1);font-size:12px}
+.foot-inner{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot a{color:#a1a1a6;text-decoration:none}
+.foot a:hover{color:#f5f5f7}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.is-visible{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.07s}
+.reveal[data-d="2"]{transition-delay:.14s}
+.reveal[data-d="3"]{transition-delay:.21s}
+.reveal[data-d="4"]{transition-delay:.28s}
+.reveal[data-d="5"]{transition-delay:.35s}
+
+/* ---------- responsive ---------- */
+@media (max-width:1068px){
+  .section{padding:104px 0}
+  .nav-links{gap:20px}
+  .wb-body{grid-template-columns:158px 1fr}
+  .wb-features{grid-template-columns:1fr 1fr}
+  .dt-stage{grid-template-columns:1fr;}
+  .phone{max-width:300px;margin-top:8px}
+  .dt-features{grid-template-columns:1fr 1fr}
+  .card--wide{grid-column:span 6}
+  .card--half{grid-column:span 3}
+  .card--full{flex-direction:column;align-items:flex-start;gap:24px}
+  .card--full .card-icon{margin-bottom:0}
+  .pipe{margin-left:0}
+  .pr-grid{grid-template-columns:1fr;gap:44px}
+  .claim-grid{grid-template-columns:1fr;gap:18px}
+  .flow-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:734px){
+  body{font-size:16px}
+  .section{padding:76px 0}
+  .wrap{padding:0 20px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hero{padding:calc(var(--nav-h) + 56px) 20px 84px}
+  .hero-sub{font-size:17px}
+  .hero-stats{gap:22px 28px;margin-top:52px;padding-top:26px}
+  .hstat{min-width:0;flex:1 1 40%}
+  .hero-scroll{display:none}
+  .section-head{margin-bottom:40px}
+  .claim-card{padding:32px 26px;border-radius:22px}
+  .wb-frame{margin-top:36px;border-radius:16px}
+  .wb-body{grid-template-columns:1fr}
+  .wb-side{display:none}
+  .wb-canvas{padding:16px 14px 18px}
+  .wb-axis,.wb-lane{grid-template-columns:52px 1fr}
+  .wb-lane-h{font-size:10.5px}
+  .wb-features{grid-template-columns:1fr}
+  .wb-feature{padding:26px 22px}
+  .todo-wrap{grid-template-columns:1fr}
+  .todo-side{display:none}
+  .dt-features{grid-template-columns:1fr;gap:24px}
+  .dt-stage{margin-top:36px}
+  .bento{grid-template-columns:1fr;gap:14px}
+  .card--wide,.card--half,.card--full{grid-column:span 1}
+  .card{padding:28px 24px;border-radius:20px}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-card{padding:30px 24px;border-radius:20px}
+  .flow-grid{grid-template-columns:1fr}
+  .final{padding:100px 0 88px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn{width:100%}
+  .cta-row--center .btn{width:auto}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:11pt}
+  .nav,.hero-scroll,.toast,.skip-link,.cta-row,.lang{display:none!important}
+  .section{padding:20pt 0;page-break-inside:avoid}
+  .theme-dark,.final,.hero{background:#fff!important;color:#000!important}
+  .hero{min-height:auto;padding:12pt 0 18pt}
+  .hero .display,.hstat-n{-webkit-text-fill-color:#000;color:#000;background:none}
+  .hero-bg,.final::before{display:none!important}
+  .hero-sub,.lead,.body-text,.claim-desc,.card p,.step p,.wb-feature p,.dt-feature p{color:#333!important}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .wb-frame,.win,.card,.claim-card,.svc-card{box-shadow:none!important;border:1px solid #ddd!important;background:#fff!important;color:#000!important}
+  .wb-bar,.wb-side,.wb-canvas,.wb-feature{background:#fff!important}
+  .wb-title,.wb-node,.wb-lane-h,.wb-feature h4,.wb-feature p{color:#333!important}
+  .card--full,.svc-card--accent,.claim-card--dark{background:#fff!important;color:#000!important}
+  .card--full p,.svc-card--accent .svc-item,.claim-card--dark .claim-desc{color:#333!important}
+  .meter-bar{background:#e5e5e7}
+  .meter-fill{background:#0071e3;width:100%!important}
+  .bento,.claim-grid,.svc-grid,.dt-features,.wb-features,.flow-grid{page-break-inside:avoid}
+  .eyebrow,.hero .eyebrow,.final .eyebrow{color:#0066cc!important}
+  .wb-chip,.wb-chip b,.wb-chip span{color:#1d1d1f!important;background:#f2f2f5!important;border:1px solid #d9d9de!important;box-shadow:none!important}
+  .wb-week,.wb-side-h,.wb-bar *{color:#6e6e73!important}
+  .avatar{background:#e8e8ec!important;color:#1d1d1f!important;border:1px solid #d9d9de!important}
+  .win,.win-bar,.win-side,.todo-group,.todo-item,.phone,.gcard,.gcard b,.gcard small,.sync-pill,.stack-chip{background:#fff!important;color:#1d1d1f!important;border:1px solid #e0e0e5!important;box-shadow:none!important}
+  .gcard b,.gcard small,.todo-item b,.todo-item small{color:#1d1d1f!important}
+  .phone{border-radius:12pt;border-width:1px!important}
+  .stack-row{flex-wrap:wrap}
+  .final h2,.final p,.final .final-sub{color:#000!important;background:none!important}
+  .final .tpl,.tpl-text,.tpl-btn{background:#fff!important;color:#333!important;border:1px solid #ddd!important}
+  .flow-n,.step-n{color:#0071e3!important;background:#fff!important;border:1px solid #d9d9de!important}
+  .card .tag,.tag,.tag-row span{background:#fff!important;color:#333!important;border:1px solid #ddd!important}
+  a[href^="#"]{text-decoration:none;color:#000}
+  .foot{background:#fff!important;color:#333!important;border-top:1px solid #ddd}
+}
+/* ---------- patches ---------- */
+.reveal.in{opacity:1;transform:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.theme-light .stack-chip,.theme-gray .stack-chip{border-color:rgba(0,0,0,.12);color:#48484d;background:#fff}
+.svc-card--accent .svc-list li{color:#d2d2d7;border-color:rgba(255,255,255,.1)}
+.svc-card--accent .svc-list li::before{color:#4aa3ff}
+.final .eyebrow{color:#0a84ff}
+.prod-index{display:grid;gap:12px;margin-top:4px}
+.pi{
+  display:flex;align-items:center;gap:20px;padding:22px 26px;border-radius:20px;
+  background:#fff;text-decoration:none;color:inherit;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease)
+}
+.pi:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+.pi-n{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.06em}
+.pi-t{font-size:clamp(18px,1.9vw,21px);font-weight:600;letter-spacing:-.02em}
+.pi-d{font-size:13.5px;color:var(--secondary);margin-left:auto;text-align:right}
+.pi-a{color:#c7c7cc;font-size:20px;line-height:1;margin-left:4px}
+@media (max-width:734px){
+  .pi{flex-wrap:wrap;gap:6px 14px;padding:20px 20px}
+  .pi-d{margin-left:0;width:100%;text-align:left}
+  .pi-a{position:absolute;right:20px;top:20px}
+  .pi{position:relative}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .meter-fill{transition:none!important}
+  .hero-scroll::after{animation:none;opacity:.5}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+
+<nav class="nav" id="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Anson<span class="brand-dot" aria-hidden="true"></span></a>
+    <ul class="nav-links">
+      <li><a href="#claim" data-i18n="nav.claim">能力主张</a></li>
+      <li><a href="#products" data-i18n="nav.products">产品</a></li>
+      <li><a href="#matrix" data-i18n="nav.matrix">技术能力</a></li>
+      <li><a href="#service" data-i18n="nav.service">服务范围</a></li>
+      <li><a href="#promise" data-i18n="nav.promise">效率与对接</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh-Hans" aria-pressed="true">简</button>
+        <button type="button" data-lang="zh-Hant" aria-pressed="false">繁</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="nav-cta" href="#contact" data-i18n="nav.cta">开始合作</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow" data-i18n="hero.eyebrow">独立开发者 · 全栈交付</p>
+    <h1 class="display" data-i18n="hero.title">一个人，<br>也能交付一整套产品。</h1>
+    <p class="hero-sub" data-i18n="hero.sub">我是安森（Anson）。从界面设计到数据库，从桌面客户端到跨端同步，中小型定制项目由我一人闭环交付——需求当天就能看到可运行版本。</p>
+    <div class="cta-row">
+      <a class="btn btn--primary" href="#products" data-i18n="hero.cta1">看两款自研产品</a>
+      <a class="btn btn--text" href="#matrix" data-i18n="hero.cta2">查看技术能力 &rsaquo;</a>
+    </div>
+  </div>
+
+  <div class="hero-stats" aria-label="关键数据">
+    <div class="hstat">
+      <span class="hstat-n" data-count="2">2</span>
+      <span class="hstat-l" data-i18n="hero.stat1">已发布的自有产品</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n" data-count="6">6</span>
+      <span class="hstat-l" data-i18n="hero.stat2">技术方向全覆盖</span>
+    </div>
+    <div class="hstat">
+      <span class="hstat-n">1<small data-i18n="hero.stat3u">天</small></span>
+      <span class="hstat-l" data-i18n="hero.stat3">实现到发布闭环</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true"><span data-i18n="hero.scroll">向下滚动</span></div>
+</header>
+
+<section class="section theme-light" id="claim" aria-labelledby="claim-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="claim.eyebrow">能力主张</p>
+      <h2 class="h2" id="claim-title" data-i18n="claim.title">小项目一人闭环，<br>大项目精准嵌入团队。</h2>
+      <p class="lead sub" data-i18n="claim.sub">我不是「什么都做一点」的通才，而是能在独立交付与团队协作两种形态间自由切换的工程型开发者。判断标准很直接：这件事需要一个完整的交付链路，还是一块需要严丝合缝的拼图。</p>
+    </div>
+
+    <div class="claim-grid">
+      <article class="claim-card reveal" data-d="1">
+        <span class="claim-tag" data-i18n="claim.c1.tag">独立交付</span>
+        <h3 class="claim-title" data-i18n="claim.c1.title">中小型定制项目</h3>
+        <p class="claim-desc" data-i18n="claim.c1.desc">单端或双端应用、内部管理工具、数据看板、桌面客户端、官网与营销页、自动化脚本——从需求拆解到上线运维，一个人负责到底，没有交接损耗，也没有「等后端排期」。</p>
+        <ul class="claim-list">
+          <li data-i18n="claim.c1.l1">需求拆解与原型设计</li>
+          <li data-i18n="claim.c1.l2">前端架构与界面实现</li>
+          <li data-i18n="claim.c1.l3">后端接口与数据模型</li>
+          <li data-i18n="claim.c1.l4">构建、验证与部署上线</li>
+        </ul>
+      </article>
+
+      <article class="claim-card claim-card--dark reveal" data-d="2">
+        <span class="claim-tag" data-i18n="claim.c2.tag">团队协作</span>
+        <h3 class="claim-title" data-i18n="claim.c2.title">大型项目中的角色</h3>
+        <p class="claim-desc" data-i18n="claim.c2.desc">在团队里，我承担四个支点：前端架构与组件体系、UI 设计与视觉规范、后端接口、数据层与工程化交付。可以直接对接产品经理、后端同事与测试，按契约并行推进。</p>
+        <ul class="claim-list">
+          <li data-i18n="claim.c2.l1">前端架构与组件体系</li>
+          <li data-i18n="claim.c2.l2">视觉 token 与动效规范</li>
+          <li data-i18n="claim.c2.l3">接口契约逐项对齐源码</li>
+          <li data-i18n="claim.c2.l4">自动化验证与发布流水线</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-gray" id="products" aria-labelledby="products-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow" data-i18n="prod.eyebrow">两款自研产品</p>
+      <h2 class="h2" id="products-title" data-i18n="prod.title">能力不靠形容词，<br>靠能装机的软件。</h2>
+      <p class="lead sub" data-i18n="prod.sub">下面两款产品从架构、界面、数据层到安装包与发布流程，全部由我独立完成。它们既是作品，也是我的技术说明书。</p>
+    </div>
+
+    <div class="prod-index reveal" data-d="1">
+      <a class="pi" href="#wb">
+        <span class="pi-n">01</span>
+        <span class="pi-t">iWorkBench</span>
+        <span class="pi-d" data-i18n="prod.i1d">桌面工作台 · 泳道架构图 · 插件宿主</span>
+        <span class="pi-a" aria-hidden="true">&rsaquo;</span>
+      </a>
+      <a class="pi" href="#dt">
+        <span class="pi-n">02</span>
+        <span class="pi-t">iDeskTodo</span>
+        <span class="pi-d" data-i18n="prod.i2d">跨端待办 · 局域网同步 · 毛玻璃界面</span>
+        <span class="pi-a" aria-hidden="true">&rsaquo;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-dark" id="wb" aria-labelledby="wb-title">
+  <div class="wrap">
+    <div class="prod-head reveal">
+      <div>
+        <p class="eyebrow" data-i18n="wb.tag">产品一 · 桌面工作台</p>
+        <div class="prod-title-row">
+          <h2 class="h2" id="wb-title">iWorkBench</h2>
+          <span class="prod-version">v0.5.1</span>
+        </div>
+      </div>
+      <p class="body-text" data-i18n="wb.meta">Electron / 原生渲染层 / 插件宿主</p>
+    </div>
+
+    <p class="lead prod-lead reveal" data-d="1" data-i18n="wb.lead">面向项目团队的桌面工作台：把「项目 / 工作流 / 团队」三个维度的节点收进同一套模型，为每个节点配置参与人与介入时间，自动生成按人员划分的泳道架构图。任务内的对话、进度与账号体系全部打通。</p>
+
+    <div class="wb-frame reveal" data-d="2" role="img" aria-label="iWorkBench 工作台界面示意，包含节点树与按人员划分的泳道架构图，数据为虚拟演示数据">
+      <div class="wb-bar">
+        <span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="wb-title" data-i18n="wb.ui.title">iWorkBench — 星港智能协同平台</span>
+        <span class="wb-pill" data-i18n="wb.ui.pill">项目 · 工作流 · 团队</span>
+      </div>
+      <div class="wb-body">
+        <aside class="wb-side">
+          <p class="wb-side-t" data-i18n="wb.ui.side">节点</p>
+          <div class="wb-node is-active" data-i18n="wb.ui.n1">需求梳理</div>
+          <div class="wb-node" data-i18n="wb.ui.n2">原型设计</div>
+          <div class="wb-node" data-i18n="wb.ui.n3">联调</div>
+          <div class="wb-node" data-i18n="wb.ui.n4">验收</div>
+          <div class="wb-node" data-i18n="wb.ui.n5">发布</div>
+        </aside>
+        <div class="wb-canvas">
+          <div class="wb-axis" aria-hidden="true">
+            <span></span>
+            <span class="wb-axis-scale">
+              <span data-i18n="wb.ui.w1">第 1 周</span>
+              <span data-i18n="wb.ui.w2">第 2 周</span>
+              <span data-i18n="wb.ui.w3">第 3 周</span>
+              <span data-i18n="wb.ui.w4">第 4 周</span>
+            </span>
+          </div>
+
+          <div class="wb-lane">
+            <div class="wb-lane-h"><span class="avatar avatar--a" aria-hidden="true" data-i18n="wb.ui.a1">林</span><span data-i18n="wb.ui.p1">林工</span></div>
+            <div class="wb-track">
+              <div class="wb-chip" style="--s:0;--w:24"><b data-i18n="wb.ui.n1">需求梳理</b><span>W1</span></div>
+              <div class="wb-chip wb-chip--v" style="--s:27;--w:22"><b data-i18n="wb.ui.n2">原型设计</b><span>W2</span></div>
+            </div>
+          </div>
+
+          <div class="wb-lane">
+            <div class="wb-lane-h"><span class="avatar avatar--b" aria-hidden="true" data-i18n="wb.ui.a2">苏</span><span data-i18n="wb.ui.p2">苏工</span></div>
+            <div class="wb-track">
+              <div class="wb-chip wb-chip--v" style="--s:50;--w:18"><b data-i18n="wb.ui.r1">交互评审</b><span>W2</span></div>
+              <div class="wb-chip wb-chip--c" style="--s:70;--w:26"><b data-i18n="wb.ui.r2">前端实现</b><span>W3</span></div>
+            </div>
+          </div>
+
+          <div class="wb-lane">
+            <div class="wb-lane-h"><span class="avatar avatar--c" aria-hidden="true" data-i18n="wb.ui.a3">陈</span><span data-i18n="wb.ui.p3">陈工</span></div>
+            <div class="wb-track">
+              <div class="wb-chip wb-chip--c" style="--s:42;--w:20"><b data-i18n="wb.ui.r3">接口契约</b><span>W2</span></div>
+              <div class="wb-chip" style="--s:64;--w:22"><b data-i18n="wb.ui.n3">联调</b><span>W3</span></div>
+            </div>
+          </div>
+
+          <div class="wb-lane">
+            <div class="wb-lane-h"><span class="avatar avatar--d" aria-hidden="true" data-i18n="wb.ui.a4">周</span><span data-i18n="wb.ui.p4">周工</span></div>
+            <div class="wb-track">
+              <div class="wb-chip wb-chip--g" style="--s:86;--w:14"><b data-i18n="wb.ui.n4">验收</b><span>W4</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wb-features">
+      <article class="wb-feature reveal">
+        <h4 data-i18n="wb.f1.t">三维统一节点模型</h4>
+        <p data-i18n="wb.f1.d">项目里程碑、工作流步骤、团队节点共用一套数据结构，切换视角不丢上下文。里程碑子项严格限定在项目维度，不向外扩散。</p>
+      </article>
+      <article class="wb-feature reveal" data-d="1">
+        <h4 data-i18n="wb.f2.t">人员泳道架构图</h4>
+        <p data-i18n="wb.f2.d">为每个节点配置参与人与介入时间，自动生成按成员划分的泳道视图，谁在什么阶段进场一目了然。</p>
+      </article>
+      <article class="wb-feature reveal" data-d="2">
+        <h4 data-i18n="wb.f3.t">任务内成员对话</h4>
+        <p data-i18n="wb.f3.d">数据层 → 服务层 → IPC → 渲染层四层贯通，带乐观更新与失败回滚。线程按 (scope, ownerId, nodeId, memberId) 四元组隔离。</p>
+      </article>
+      <article class="wb-feature reveal" data-d="3">
+        <h4 data-i18n="wb.f4.t">账号与团队联动</h4>
+        <p data-i18n="wb.f4.d">邀请、撤销邀请、删除账号、超管保护；成员档案 detached 留存，团队变动自动解绑。</p>
+      </article>
+      <article class="wb-feature reveal" data-d="4">
+        <h4 data-i18n="wb.f5.t">插件宿主与市场</h4>
+        <p data-i18n="wb.f5.d">plugin.json manifest、面板 postMessage 协议、命令插件 activate 上下文 API 与权限项，扩展能力不侵入主干。</p>
+      </article>
+      <article class="wb-feature reveal" data-d="5">
+        <h4 data-i18n="wb.f6.t">AI AgentBridge</h4>
+        <p data-i18n="wb.f6.d">mock / openai / http / cli 多 Provider 可切换，并把节点负责人、参与人、进度等任务事实注入提示词。</p>
+      </article>
+    </div>
+
+    <div class="stack-row reveal">
+      <span class="stack-chip">Electron 45.8.1</span>
+      <span class="stack-chip">electron-builder 24.13.3</span>
+      <span class="stack-chip" data-i18n="wb.s1">Node.js 主进程（CommonJS）</span>
+      <span class="stack-chip" data-i18n="wb.s2">原生 HTML / CSS / JS 渲染层 · 无框架</span>
+      <span class="stack-chip" data-i18n="wb.s3">单文件 JSON Store · 原子写</span>
+      <span class="stack-chip" data-i18n="wb.s4">IPC + preload contextBridge</span>
+      <span class="stack-chip" data-i18n="wb.s5">本地 HTTP API · 鉴权 · 限流</span>
+      <span class="stack-chip">SSE + Webhook</span>
+      <span class="stack-chip" data-i18n="wb.s6">C# .NET Framework 启动器</span>
+    </div>
+
+    <p class="eng-note reveal" data-i18n="wb.note"><strong>工程化细节：</strong>自研约 7 KB 的 C# 启动器只承担启动项职责，配合分体构建脚本与语言包精简，安装包体积减少约 47.7 MB。</p>
+  </div>
+</section>
+
+<section class="section theme-light" id="dt" aria-labelledby="dt-title">
+  <div class="wrap">
+    <div class="prod-head reveal">
+      <div>
+        <p class="eyebrow" data-i18n="dt.tag">产品二 · 跨端待办</p>
+        <div class="prod-title-row">
+          <h2 class="h2" id="dt-title">iDeskTodo</h2>
+          <span class="prod-version">v1.3.2</span>
+        </div>
+      </div>
+      <p class="body-text" data-i18n="dt.meta">Windows 桌面 + Android / Java Swing / 局域网同步</p>
+    </div>
+
+    <p class="lead prod-lead reveal" data-d="1" data-i18n="dt.lead">桌面与手机双端待办备忘录，局域网内 PC 直连同步，用配对码换取 token 完成鉴权，数据不出内网。桌面端的毛玻璃视觉体系与托盘常驻，是让「随手记」变成习惯的那部分细节。</p>
+
+    <div class="dt-stage">
+      <div class="win reveal" data-d="2" role="img" aria-label="iDeskTodo 桌面端界面示意，包含分类侧栏与待办列表，数据为虚拟演示数据">
+        <div class="win-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-title" data-i18n="dt.ui.title">iDeskTodo · 我的待办</span>
+        </div>
+        <div class="todo-wrap">
+          <div class="todo-side">
+            <p data-i18n="dt.ui.side">分类</p>
+            <div class="on"><span data-i18n="dt.ui.all">全部</span><em>12</em></div>
+            <div><span data-i18n="dt.ui.today">今天</span><em>3</em></div>
+            <div><span data-i18n="dt.ui.week">本周</span><em>5</em></div>
+            <div><span data-i18n="dt.ui.done">已完成</span><em>4</em></div>
+          </div>
+          <div class="todo-list">
+            <p class="todo-group" data-i18n="dt.ui.today">今天</p>
+
+            <div class="todo done">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 4.8 8.5 9.5 3.8"/></svg></span>
+              <div class="todo-main">
+                <div class="todo-t" data-i18n="dt.ui.t1">整理周例会纪要</div>
+                <div class="todo-m"><span class="chip-mini" data-i18n="dt.ui.m1">文档</span></div>
+              </div>
+              <span class="todo-date">09:30</span>
+            </div>
+
+            <div class="todo">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 4.8 8.5 9.5 3.8"/></svg></span>
+              <div class="todo-main">
+                <div class="todo-t" data-i18n="dt.ui.t2">核对待办导出范围</div>
+                <div class="todo-m"><span class="chip-mini amber" data-i18n="dt.ui.m2">客户 A</span><span data-i18n="dt.ui.m3">导出前确认</span></div>
+              </div>
+              <span class="todo-date">11:00</span>
+            </div>
+
+            <div class="todo">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 4.8 8.5 9.5 3.8"/></svg></span>
+              <div class="todo-main">
+                <div class="todo-t" data-i18n="dt.ui.t3">准备客户演示环境</div>
+                <div class="todo-m"><span class="chip-mini violet" data-i18n="dt.ui.m4">演示</span><span data-i18n="dt.ui.m5">隔离数据</span></div>
+              </div>
+              <span class="todo-date">14:00</span>
+            </div>
+
+            <p class="todo-group" data-i18n="dt.ui.week">本周</p>
+
+            <div class="todo">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 4.8 8.5 9.5 3.8"/></svg></span>
+              <div class="todo-main">
+                <div class="todo-t" data-i18n="dt.ui.t4">回归测试：双端同步</div>
+                <div class="todo-m"><span class="chip-mini" data-i18n="dt.ui.m6">验证</span></div>
+              </div>
+              <span class="todo-date" data-i18n="dt.ui.d1">周四</span>
+            </div>
+
+            <div class="todo">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 4.8 8.5 9.5 3.8"/></svg></span>
+              <div class="todo-main">
+                <div class="todo-t" data-i18n="dt.ui.t5">更新官网演示截图</div>
+                <div class="todo-m"><span class="chip-mini violet" data-i18n="dt.ui.m7">官网</span></div>
+              </div>
+              <span class="todo-date" data-i18n="dt.ui.d2">周五</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone reveal" data-d="3" role="img" aria-label="iDeskTodo Android 端界面示意，毛玻璃卡片待办，数据为虚拟演示数据">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="phone-screen">
+          <div class="phone-status" aria-hidden="true"><span>9:41</span><span>5G &nbsp; 100%</span></div>
+          <div class="phone-h" data-i18n="dt.ui.ph">待办</div>
+          <div class="phone-sub" data-i18n="dt.ui.phsub">12 项 · 已完成 4 项</div>
+          <div class="sync-pill"><i aria-hidden="true"></i><span data-i18n="dt.ui.sync">已与 PC 同步</span></div>
+
+          <div class="gcard">
+            <div class="gcard-t"><span class="gdot" aria-hidden="true"></span><span data-i18n="dt.ui.t2">核对待办导出范围</span></div>
+            <div class="gcard-m"><span data-i18n="dt.ui.opt">进行中</span><span>11:00</span></div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-t"><span class="gdot v" aria-hidden="true"></span><span data-i18n="dt.ui.t3">准备客户演示环境</span></div>
+            <div class="gcard-m"><span data-i18n="dt.ui.opt2">未开始</span><span>14:00</span></div>
+          </div>
+          <div class="gcard">
+            <div class="gcard-t"><span class="gdot g" aria-hidden="true"></span><span data-i18n="dt.ui.t1">整理周例会纪要</span></div>
+            <div class="gcard-m"><span data-i18n="dt.ui.opt3">已完成</span><span>09:30</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dt-features">
+      <article class="dt-feature reveal">
+        <h4 data-i18n="dt.f1.t">双端原生</h4>
+        <p data-i18n="dt.f1.d">桌面端 Java Swing，移动端 Android 原生工程。包名保持不变以支持覆盖安装不丢数据，多密度图标自适应。</p>
+      </article>
+      <article class="dt-feature reveal" data-d="1">
+        <h4 data-i18n="dt.f2.t">局域网直连</h4>
+        <p data-i18n="dt.f2.d">应用内嵌 WebServer 提供 REST 接口，带局域网绑定开关与 health 健康检查，不依赖任何云端账号。</p>
+      </article>
+      <article class="dt-feature reveal" data-d="2">
+        <h4 data-i18n="dt.f3.t">配对码安全</h4>
+        <p data-i18n="dt.f3.d">配对码换取 token，接口逐次鉴权；401 未授权与 429 限流均有实测覆盖。</p>
+      </article>
+      <article class="dt-feature reveal" data-d="3">
+        <h4 data-i18n="dt.f4.t">毛玻璃视觉体系</h4>
+        <p data-i18n="dt.f4.d">自研 DialogGlass 统一组件接入 7 个对话框，深色主题 token 化；托盘与灵动岛双形态，最小化收任务栏、关闭收托盘。</p>
+      </article>
+      <article class="dt-feature reveal" data-d="4">
+        <h4 data-i18n="dt.f5.t">时间范围导出</h4>
+        <p data-i18n="dt.f5.d">创建时间或结束时间任一命中即导出，导出对话框把时间范围与保存路径合并在一处确认。</p>
+      </article>
+      <article class="dt-feature reveal" data-d="5">
+        <h4 data-i18n="dt.f6.t">数据一致性</h4>
+        <p data-i18n="dt.f6.d">SHA256 前后比对校验，配合隔离 APPDATA 的测试环境，保证真实数据零污染；本地数据文件与 Android SQLite 双端对齐。</p>
+      </article>
+    </div>
+
+    <div class="stack-row reveal">
+      <span class="stack-chip">Java Swing · DialogGlass</span>
+      <span class="stack-chip" data-i18n="dt.s1">内嵌 WebServer · REST</span>
+      <span class="stack-chip" data-i18n="dt.s4">Android 原生 · SQLite</span>
+      <span class="stack-chip" data-i18n="dt.s2">配对码 → token 鉴权</span>
+      <span class="stack-chip">jpackage · GitHub Release</span>
+      <span class="stack-chip" data-i18n="dt.s3">官网 Pages 同步发布</span>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-gray" id="matrix" aria-labelledby="matrix-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="mx.eyebrow">技术能力矩阵</p>
+      <h2 class="h2" id="matrix-title" data-i18n="mx.title">六个方向，<br>连成一条完整链路。</h2>
+      <p class="lead sub" data-i18n="mx.sub">不是并列的标签，而是能互相打通的工程能力：界面能落到像素，接口能落到契约，数据能落到一致性。</p>
+    </div>
+
+    <div class="bento">
+      <article class="card card--wide reveal">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span>
+        <h3 data-i18n="mx.c1.t">复杂前端技术</h3>
+        <p data-i18n="mx.c1.d">Electron 渲染层架构、原生 DOM 组件化、CSS 主题体系与动效、滚动与交互增强、无障碍 aria。零依赖单文件页面工程约 90 KB / 2033 行，含 27 项交互断言与 8 种视口检查。</p>
+        <div class="tag-row">
+          <span class="tag" data-i18n="mx.c1.g1">渲染层架构</span>
+          <span class="tag" data-i18n="mx.c1.g2">原生组件化</span>
+          <span class="tag" data-i18n="mx.c1.g3">CSS 动效</span>
+          <span class="tag" data-i18n="mx.c1.g4">无障碍</span>
+          <span class="tag" data-i18n="mx.c1.g5">零依赖工程</span>
+        </div>
+      </article>
+
+      <article class="card card--half reveal" data-d="1">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg></span>
+        <h3 data-i18n="mx.c2.t">前端 UI 设计</h3>
+        <p data-i18n="mx.c2.d">深色主题设计、毛玻璃拟态、视觉 token 体系、动效节奏、截图驱动的像素级还原与多视口适配。</p>
+        <div class="tag-row">
+          <span class="tag">Design Token</span>
+          <span class="tag" data-i18n="mx.c2.g1">像素级还原</span>
+        </div>
+      </article>
+
+      <article class="card card--half reveal" data-d="2">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 17.5h.01"/></svg></span>
+        <h3 data-i18n="mx.c3.t">后端开发</h3>
+        <p data-i18n="mx.c3.d">Node.js 的 HTTP API、鉴权、限流、SSE、Webhook 与 IPC 通道；Java 内嵌 WebServer 提供 REST 服务；分层服务设计便于替换与测试。</p>
+        <div class="tag-row">
+          <span class="tag">Node.js</span>
+          <span class="tag">Java</span>
+          <span class="tag">SSE / Webhook</span>
+        </div>
+      </article>
+
+      <article class="card card--half reveal" data-d="3">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+        <h3 data-i18n="mx.c4.t">数据库 / 数据层</h3>
+        <p data-i18n="mx.c4.d">JSON Store 原子写与归一化、旧数据兼容补字段、SQLite、哈希比对与隔离环境的一致性校验。</p>
+        <div class="tag-row">
+          <span class="tag">SQLite</span>
+          <span class="tag" data-i18n="mx.c4.g1">原子写</span>
+          <span class="tag" data-i18n="mx.c4.g2">迁移兼容</span>
+        </div>
+      </article>
+
+      <article class="card card--half reveal" data-d="4">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8c0-2.2 2.2-3.5 5-3.5s5 1.3 5 3.5-2.2 3-5 3-5 1-5 3 2.2 3.5 5 3.5 5-1.3 5-3.5"/></svg></span>
+        <h3 data-i18n="mx.c5.t">Python</h3>
+        <p data-i18n="mx.c5.d">脚本自动化、数据处理与批处理、构建与验证工具开发——把重复劳动固化成可复用的执行入口。</p>
+        <div class="tag-row">
+          <span class="tag" data-i18n="mx.c5.g1">自动化脚本</span>
+          <span class="tag" data-i18n="mx.c5.g2">批处理</span>
+        </div>
+      </article>
+
+      <article class="card card--full reveal">
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2.4"/></svg></span>
+        <div class="card-body">
+          <h3 data-i18n="mx.c6.t">工程化与交付</h3>
+          <p data-i18n="mx.c6.d">PowerShell 构建脚本、electron-builder / jpackage / Android 原生构建、CDP 端到端验证、GitHub Release 与 Pages 部署，以及接口契约与交付文档的逐项对齐。</p>
+          <div class="tag-row">
+            <span class="tag" data-i18n="mx.c6.g1">构建流水线</span>
+            <span class="tag" data-i18n="mx.c6.g2">端到端验证</span>
+            <span class="tag" data-i18n="mx.c6.g3">契约文档</span>
+          </div>
+        </div>
+        <div class="pipe" aria-hidden="true">
+          <span>build</span><i>→</i><span>assert</span><i>→</i><span>package</span><i>→</i><span>release</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-light" id="service" aria-labelledby="service-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="sv.eyebrow">服务范围</p>
+      <h2 class="h2" id="service-title" data-i18n="sv.title">能独立承接什么，<br>能补上哪一块。</h2>
+      <p class="lead sub" data-i18n="sv.sub">先把边界说清楚：一个人能闭环的范围，我负责到底；需要多人协作的范围，我把自己变成最省沟通成本的那一环。</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc-card reveal">
+        <h3 data-i18n="sv.c1.t">可独立承接</h3>
+        <p class="svc-sub" data-i18n="sv.c1.sub">一人闭环：从需求到上线，中途不换手</p>
+        <ul class="svc-list">
+          <li data-i18n="sv.c1.i1">桌面客户端（Windows / macOS）</li>
+          <li data-i18n="sv.c1.i2">移动端 App（Android 原生）</li>
+          <li data-i18n="sv.c1.i3">内部管理工具与数据看板</li>
+          <li data-i18n="sv.c1.i4">官网、产品页与营销落地页</li>
+          <li data-i18n="sv.c1.i5">自动化脚本与数据批处理工具</li>
+          <li data-i18n="sv.c1.i6">双端同步、局域网协作类小工具</li>
+        </ul>
+      </article>
+
+      <article class="svc-card svc-card--accent reveal" data-d="1">
+        <h3 data-i18n="sv.c2.t">大型项目中的角色</h3>
+        <p class="svc-sub" data-i18n="sv.c2.sub">按契约并行：不占排期，交付可验证</p>
+        <ul class="svc-list">
+          <li data-i18n="sv.c2.i1">前端架构与组件体系搭建</li>
+          <li data-i18n="sv.c2.i2">UI 设计与视觉规范落地</li>
+          <li data-i18n="sv.c2.i3">后端接口、鉴权与限流</li>
+          <li data-i18n="sv.c2.i4">数据模型设计与迁移策略</li>
+          <li data-i18n="sv.c2.i5">构建发布与自动化验证</li>
+          <li data-i18n="sv.c2.i6">可对接产品、后端与测试</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="flow">
+      <p class="flow-title reveal" data-i18n="sv.flow.title">交付流程</p>
+      <div class="flow-grid">
+        <article class="step reveal">
+          <span class="step-n">01</span>
+          <h4 data-i18n="sv.s1.t">需求拆解</h4>
+          <p data-i18n="sv.s1.d">截图、文档或口述都能启动。当天给出范围拆解、周期评估与风险点。</p>
+        </article>
+        <article class="step reveal" data-d="1">
+          <span class="step-n">02</span>
+          <h4 data-i18n="sv.s2.t">原型与 UI</h4>
+          <p data-i18n="sv.s2.d">先出关键页面原型与视觉方向，对齐审美再动手写代码。</p>
+        </article>
+        <article class="step reveal" data-d="2">
+          <span class="step-n">03</span>
+          <h4 data-i18n="sv.s3.t">架构与数据模型</h4>
+          <p data-i18n="sv.s3.d">技术选型、数据结构、接口契约一次定清，避免后期返工。</p>
+        </article>
+        <article class="step reveal" data-d="3">
+          <span class="step-n">04</span>
+          <h4 data-i18n="sv.s4.t">迭代开发</h4>
+          <p data-i18n="sv.s4.d">按版本推进，可日更；每天都能拿到可运行的中间版本。</p>
+        </article>
+        <article class="step reveal" data-d="4">
+          <span class="step-n">05</span>
+          <h4 data-i18n="sv.s5.t">验证与打包</h4>
+          <p data-i18n="sv.s5.d">端到端断言、多视口检查、安装包构建，编译零告警才算完成。</p>
+        </article>
+        <article class="step reveal" data-d="5">
+          <span class="step-n">06</span>
+          <h4 data-i18n="sv.s6.t">上线与文档</h4>
+          <p data-i18n="sv.s6.d">部署上线，接口契约与交付说明逐项对齐源码后再交接。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section theme-dark" id="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="pr-grid">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="pr.eyebrow">效率与对接</p>
+        <h2 class="h2" id="promise-title" data-i18n="pr.title">当天可见，<br>逐日可验。</h2>
+        <p class="lead sub" data-i18n="pr.sub">两款产品的版本节奏就是实证：v1.1.0 双端同步 → v1.2.0 Web 联动核查 → v1.3.1 弹窗滚动改造 → v1.3.2 最小化修复。每一次定位、修复、编译零告警、打包、安装、验证与官网同步，都发生在同一天。</p>
+        <ul class="pr-list">
+          <li data-i18n="pr.l1">截图、文档、口述均可启动，不需要先写完整需求书</li>
+          <li data-i18n="pr.l2">每日同步进度，交付可运行的中间版本而非截图</li>
+          <li data-i18n="pr.l3">接口契约、交付说明与源码逐项对齐</li>
+          <li data-i18n="pr.l4">改动即时可验证：自动化断言先跑通，再谈完成</li>
+        </ul>
+      </div>
+
+      <div class="meters reveal" data-d="2">
+        <div class="meter">
+          <div class="meter-top">
+            <span class="meter-label" data-i18n="pr.m1.l">首次响应</span>
+            <span class="meter-val" data-i18n="pr.m1.v">24 小时内</span>
+          </div>
+          <div class="meter-bar"><span class="meter-fill" data-fill="92"></span></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top">
+            <span class="meter-label" data-i18n="pr.m2.l">可运行首版</span>
+            <span class="meter-val" data-i18n="pr.m2.v">当天</span>
+          </div>
+          <div class="meter-bar"><span class="meter-fill" data-fill="84"></span></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top">
+            <span class="meter-label" data-i18n="pr.m3.l">版本迭代节奏</span>
+            <span class="meter-val" data-i18n="pr.m3.v">按天计</span>
+          </div>
+          <div class="meter-bar"><span class="meter-fill" data-fill="97"></span></div>
+        </div>
+        <p class="meters-foot" data-i18n="pr.foot">条形长度表示相对常规外包排期的压缩程度，越接近右端越快。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact" aria-labelledby="contact-title">
+  <div class="final-inner">
+    <p class="eyebrow" data-i18n="cta.eyebrow">开始合作</p>
+    <h2 class="display" id="contact-title" data-i18n="cta.title">把需求发过来，<br>今天就看到第一版。</h2>
+    <p class="final-sub" data-i18n="cta.sub">沿用你收到这份手册的对话窗口即可。告诉我目标、参考截图或现有文档，我会在 24 小时内回复范围评估与排期。</p>
+    <div class="cta-row cta-row--center">
+      <button class="btn btn--primary" type="button" id="tplBtn" data-i18n="cta.btn">复制需求速填模板</button>
+      <a class="btn btn--ghost" href="#matrix" data-i18n="cta.btn2">回顾技术能力</a>
+    </div>
+
+    <div class="tpl" id="tplBox">
+      <p id="tplText" data-i18n="cta.tpl">项目目标：
+参考界面 / 文档：
+目标平台：Windows / Android / Web
+是否需要账号与权限：
+期望上线时间：</p>
+      <p class="tpl-hint" data-i18n="cta.tplhint">复制后直接粘贴到对话里填空，越具体评估越准。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span data-i18n="foot.note">本页所有界面示意均为虚拟演示数据，不含真实业务信息。</span>
+    <span>&copy; 2026 Anson · <span data-i18n="foot.rights">安森 · 独立开发者</span></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var I18N = {
+    "zh-Hans": {
+      "meta.title": "Anson 安森 · 独立开发者产品手册",
+      "a11y.skip": "跳到主要内容",
+      "nav.claim": "能力主张",
+      "nav.products": "产品",
+      "nav.matrix": "技术能力",
+      "nav.service": "服务范围",
+      "nav.promise": "效率与对接",
+      "nav.cta": "开始合作",
+
+      "hero.eyebrow": "独立开发者 · 全栈交付",
+      "hero.title": "一个人，<br>也能交付一整套产品。",
+      "hero.sub": "我是安森（Anson）。从界面设计到数据库，从桌面客户端到跨端同步，中小型定制项目由我一人闭环交付——需求当天就能看到可运行版本。",
+      "hero.cta1": "看两款自研产品",
+      "hero.cta2": "查看技术能力 &rsaquo;",
+      "hero.stat1": "已发布的自有产品",
+      "hero.stat2": "技术方向全覆盖",
+      "hero.stat3u": "天",
+      "hero.stat3": "实现到发布闭环",
+      "hero.scroll": "向下滚动",
+
+      "claim.eyebrow": "能力主张",
+      "claim.title": "小项目一人闭环，<br>大项目精准嵌入团队。",
+      "claim.sub": "我不是「什么都做一点」的通才，而是能在独立交付与团队协作两种形态间自由切换的工程型开发者。判断标准很直接：这件事需要一个完整的交付链路，还是一块需要严丝合缝的拼图。",
+      "claim.c1.tag": "独立交付",
+      "claim.c1.title": "中小型定制项目",
+      "claim.c1.desc": "单端或双端应用、内部管理工具、数据看板、桌面客户端、官网与营销页、自动化脚本——从需求拆解到上线运维，一个人负责到底，没有交接损耗，也没有「等后端排期」。",
+      "claim.c1.l1": "需求拆解与原型设计",
+      "claim.c1.l2": "前端架构与界面实现",
+      "claim.c1.l3": "后端接口与数据模型",
+      "claim.c1.l4": "构建、验证与部署上线",
+      "claim.c2.tag": "团队协作",
+      "claim.c2.title": "大型项目中的角色",
+      "claim.c2.desc": "在团队里，我承担四个支点：前端架构与组件体系、UI 设计与视觉规范、后端接口、数据层与工程化交付。可以直接对接产品经理、后端同事与测试，按契约并行推进。",
+      "claim.c2.l1": "前端架构与组件体系",
+      "claim.c2.l2": "视觉 token 与动效规范",
+      "claim.c2.l3": "接口契约逐项对齐源码",
+      "claim.c2.l4": "自动化验证与发布流水线",
+
+      "prod.eyebrow": "两款自研产品",
+      "prod.title": "能力不靠形容词，<br>靠能装机的软件。",
+      "prod.sub": "下面两款产品从架构、界面、数据层到安装包与发布流程，全部由我独立完成。它们既是作品，也是我的技术说明书。",
+      "prod.i1d": "桌面工作台 · 泳道架构图 · 插件宿主",
+      "prod.i2d": "跨端待办 · 局域网同步 · 毛玻璃界面",
+
+      "wb.tag": "产品一 · 桌面工作台",
+      "wb.meta": "Electron / 原生渲染层 / 插件宿主",
+      "wb.lead": "面向项目团队的桌面工作台：把「项目 / 工作流 / 团队」三个维度的节点收进同一套模型，为每个节点配置参与人与介入时间，自动生成按人员划分的泳道架构图。任务内的对话、进度与账号体系全部打通。",
+      "wb.ui.title": "iWorkBench — 星港智能协同平台",
+      "wb.ui.pill": "项目 · 工作流 · 团队",
+      "wb.ui.side": "节点",
+      "wb.ui.n1": "需求梳理",
+      "wb.ui.n2": "原型设计",
+      "wb.ui.n3": "联调",
+      "wb.ui.n4": "验收",
+      "wb.ui.n5": "发布",
+      "wb.ui.w1": "第 1 周",
+      "wb.ui.w2": "第 2 周",
+      "wb.ui.w3": "第 3 周",
+      "wb.ui.w4": "第 4 周",
+      "wb.ui.p1": "林工",
+      "wb.ui.p2": "苏工",
+      "wb.ui.p3": "陈工",
+      "wb.ui.p4": "周工",
+      "wb.ui.a1": "林",
+      "wb.ui.a2": "苏",
+      "wb.ui.a3": "陈",
+      "wb.ui.a4": "周",
+      "wb.ui.r1": "交互评审",
+      "wb.ui.r2": "前端实现",
+      "wb.ui.r3": "接口契约",
+      "wb.f1.t": "三维统一节点模型",
+      "wb.f1.d": "项目里程碑、工作流步骤、团队节点共用一套数据结构，切换视角不丢上下文。里程碑子项严格限定在项目维度，不向外扩散。",
+      "wb.f2.t": "人员泳道架构图",
+      "wb.f2.d": "为每个节点配置参与人与介入时间，自动生成按成员划分的泳道视图，谁在什么阶段进场一目了然。",
+      "wb.f3.t": "任务内成员对话",
+      "wb.f3.d": "数据层 → 服务层 → IPC → 渲染层四层贯通，带乐观更新与失败回滚。线程按 (scope, ownerId, nodeId, memberId) 四元组隔离。",
+      "wb.f4.t": "账号与团队联动",
+      "wb.f4.d": "邀请、撤销邀请、删除账号、超管保护；成员档案 detached 留存，团队变动自动解绑。",
+      "wb.f5.t": "插件宿主与市场",
+      "wb.f5.d": "plugin.json manifest、面板 postMessage 协议、命令插件 activate 上下文 API 与权限项，扩展能力不侵入主干。",
+      "wb.f6.t": "AI AgentBridge",
+      "wb.f6.d": "mock / openai / http / cli 多 Provider 可切换，并把节点负责人、参与人、进度等任务事实注入提示词。",
+      "wb.s1": "Node.js 主进程（CommonJS）",
+      "wb.s2": "原生 HTML / CSS / JS 渲染层 · 无框架",
+      "wb.s3": "单文件 JSON Store · 原子写",
+      "wb.s4": "IPC + preload contextBridge",
+      "wb.s5": "本地 HTTP API · 鉴权 · 限流",
+      "wb.s6": "C# .NET Framework 启动器",
+      "wb.note": "<strong>工程化细节：</strong>自研约 7 KB 的 C# 启动器只承担启动项职责，配合分体构建脚本与语言包精简，安装包体积减少约 47.7 MB。",
+
+      "dt.tag": "产品二 · 跨端待办",
+      "dt.meta": "Windows 桌面 + Android / Java Swing / 局域网同步",
+      "dt.lead": "桌面与手机双端待办备忘录，局域网内 PC 直连同步，用配对码换取 token 完成鉴权，数据不出内网。桌面端的毛玻璃视觉体系与托盘常驻，是让「随手记」变成习惯的那部分细节。",
+      "dt.ui.title": "iDeskTodo · 我的待办",
+      "dt.ui.side": "分类",
+      "dt.ui.all": "全部",
+      "dt.ui.today": "今天",
+      "dt.ui.week": "本周",
+      "dt.ui.done": "已完成",
+      "dt.ui.t1": "整理周例会纪要",
+      "dt.ui.t2": "核对待办导出范围",
+      "dt.ui.t3": "准备客户演示环境",
+      "dt.ui.t4": "回归测试：双端同步",
+      "dt.ui.t5": "更新官网演示截图",
+      "dt.ui.m1": "文档",
+      "dt.ui.m2": "客户 A",
+      "dt.ui.m3": "导出前确认",
+      "dt.ui.m4": "演示",
+      "dt.ui.m5": "隔离数据",
+      "dt.ui.m6": "验证",
+      "dt.ui.m7": "官网",
+      "dt.ui.d1": "周四",
+      "dt.ui.d2": "周五",
+      "dt.ui.ph": "待办",
+      "dt.ui.phsub": "12 项 · 已完成 4 项",
+      "dt.ui.sync": "已与 PC 同步",
+      "dt.ui.opt": "进行中",
+      "dt.ui.opt2": "未开始",
+      "dt.ui.opt3": "已完成",
+      "dt.f1.t": "双端原生",
+      "dt.f1.d": "桌面端 Java Swing，移动端 Android 原生工程。包名保持不变以支持覆盖安装不丢数据，多密度图标自适应。",
+      "dt.f2.t": "局域网直连",
+      "dt.f2.d": "应用内嵌 WebServer 提供 REST 接口，带局域网绑定开关与 health 健康检查，不依赖任何云端账号。",
+      "dt.f3.t": "配对码安全",
+      "dt.f3.d": "配对码换取 token，接口逐次鉴权；401 未授权与 429 限流均有实测覆盖。",
+      "dt.f4.t": "毛玻璃视觉体系",
+      "dt.f4.d": "自研 DialogGlass 统一组件接入 7 个对话框，深色主题 token 化；托盘与灵动岛双形态，最小化收任务栏、关闭收托盘。",
+      "dt.f5.t": "时间范围导出",
+      "dt.f5.d": "创建时间或结束时间任一命中即导出，导出对话框把时间范围与保存路径合并在一处确认。",
+      "dt.f6.t": "数据一致性",
+      "dt.f6.d": "SHA256 前后比对校验，配合隔离 APPDATA 的测试环境，保证真实数据零污染；本地数据文件与 Android SQLite 双端对齐。",
+      "dt.s1": "内嵌 WebServer · REST",
+      "dt.s2": "配对码 → token 鉴权",
+      "dt.s3": "官网 Pages 同步发布",
+      "dt.s4": "Android 原生 · SQLite",
+
+      "mx.eyebrow": "技术能力矩阵",
+      "mx.title": "六个方向，<br>连成一条完整链路。",
+      "mx.sub": "不是并列的标签，而是能互相打通的工程能力：界面能落到像素，接口能落到契约，数据能落到一致性。",
+      "mx.c1.t": "复杂前端技术",
+      "mx.c1.d": "Electron 渲染层架构、原生 DOM 组件化、CSS 主题体系与动效、滚动与交互增强、无障碍 aria。零依赖单文件页面工程约 90 KB / 2033 行，含 27 项交互断言与 8 种视口检查。",
+      "mx.c1.g1": "渲染层架构",
+      "mx.c1.g2": "原生组件化",
+      "mx.c1.g3": "CSS 动效",
+      "mx.c1.g4": "无障碍",
+      "mx.c1.g5": "零依赖工程",
+      "mx.c2.t": "前端 UI 设计",
+      "mx.c2.d": "深色主题设计、毛玻璃拟态、视觉 token 体系、动效节奏、截图驱动的像素级还原与多视口适配。",
+      "mx.c2.g1": "像素级还原",
+      "mx.c3.t": "后端开发",
+      "mx.c3.d": "Node.js 的 HTTP API、鉴权、限流、SSE、Webhook 与 IPC 通道；Java 内嵌 WebServer 提供 REST 服务；分层服务设计便于替换与测试。",
+      "mx.c4.t": "数据库 / 数据层",
+      "mx.c4.d": "JSON Store 原子写与归一化、旧数据兼容补字段、SQLite、哈希比对与隔离环境的一致性校验。",
+      "mx.c4.g1": "原子写",
+      "mx.c4.g2": "迁移兼容",
+      "mx.c5.t": "Python",
+      "mx.c5.d": "脚本自动化、数据处理与批处理、构建与验证工具开发——把重复劳动固化成可复用的执行入口。",
+      "mx.c5.g1": "自动化脚本",
+      "mx.c5.g2": "批处理",
+      "mx.c6.t": "工程化与交付",
+      "mx.c6.d": "PowerShell 构建脚本、electron-builder / jpackage / Android 原生构建、CDP 端到端验证、GitHub Release 与 Pages 部署，以及接口契约与交付文档的逐项对齐。",
+      "mx.c6.g1": "构建流水线",
+      "mx.c6.g2": "端到端验证",
+      "mx.c6.g3": "契约文档",
+
+      "sv.eyebrow": "服务范围",
+      "sv.title": "能独立承接什么，<br>能补上哪一块。",
+      "sv.sub": "先把边界说清楚：一个人能闭环的范围，我负责到底；需要多人协作的范围，我把自己变成最省沟通成本的那一环。",
+      "sv.c1.t": "可独立承接",
+      "sv.c1.sub": "一人闭环：从需求到上线，中途不换手",
+      "sv.c1.i1": "桌面客户端（Windows / macOS）",
+      "sv.c1.i2": "移动端 App（Android 原生）",
+      "sv.c1.i3": "内部管理工具与数据看板",
+      "sv.c1.i4": "官网、产品页与营销落地页",
+      "sv.c1.i5": "自动化脚本与数据批处理工具",
+      "sv.c1.i6": "双端同步、局域网协作类小工具",
+      "sv.c2.t": "大型项目中的角色",
+      "sv.c2.sub": "按契约并行：不占排期，交付可验证",
+      "sv.c2.i1": "前端架构与组件体系搭建",
+      "sv.c2.i2": "UI 设计与视觉规范落地",
+      "sv.c2.i3": "后端接口、鉴权与限流",
+      "sv.c2.i4": "数据模型设计与迁移策略",
+      "sv.c2.i5": "构建发布与自动化验证",
+      "sv.c2.i6": "可对接产品、后端与测试",
+      "sv.flow.title": "交付流程",
+      "sv.s1.t": "需求拆解",
+      "sv.s1.d": "截图、文档或口述都能启动。当天给出范围拆解、周期评估与风险点。",
+      "sv.s2.t": "原型与 UI",
+      "sv.s2.d": "先出关键页面原型与视觉方向，对齐审美再动手写代码。",
+      "sv.s3.t": "架构与数据模型",
+      "sv.s3.d": "技术选型、数据结构、接口契约一次定清，避免后期返工。",
+      "sv.s4.t": "迭代开发",
+      "sv.s4.d": "按版本推进，可日更；每天都能拿到可运行的中间版本。",
+      "sv.s5.t": "验证与打包",
+      "sv.s5.d": "端到端断言、多视口检查、安装包构建，编译零告警才算完成。",
+      "sv.s6.t": "上线与文档",
+      "sv.s6.d": "部署上线，接口契约与交付说明逐项对齐源码后再交接。",
+
+      "pr.eyebrow": "效率与对接",
+      "pr.title": "当天可见，<br>逐日可验。",
+      "pr.sub": "两款产品的版本节奏就是实证：v1.1.0 双端同步 → v1.2.0 Web 联动核查 → v1.3.1 弹窗滚动改造 → v1.3.2 最小化修复。每一次定位、修复、编译零告警、打包、安装、验证与官网同步，都发生在同一天。",
+      "pr.l1": "截图、文档、口述均可启动，不需要先写完整需求书",
+      "pr.l2": "每日同步进度，交付可运行的中间版本而非截图",
+      "pr.l3": "接口契约、交付说明与源码逐项对齐",
+      "pr.l4": "改动即时可验证：自动化断言先跑通，再谈完成",
+      "pr.m1.l": "首次响应",
+      "pr.m1.v": "24 小时内",
+      "pr.m2.l": "可运行首版",
+      "pr.m2.v": "当天",
+      "pr.m3.l": "版本迭代节奏",
+      "pr.m3.v": "按天计",
+      "pr.foot": "条形长度表示相对常规外包排期的压缩程度，越接近右端越快。",
+
+      "cta.eyebrow": "开始合作",
+      "cta.title": "把需求发过来，<br>今天就看到第一版。",
+      "cta.sub": "沿用你收到这份手册的对话窗口即可。告诉我目标、参考截图或现有文档，我会在 24 小时内回复范围评估与排期。",
+      "cta.btn": "复制需求速填模板",
+      "cta.btn2": "回顾技术能力",
+      "cta.tpl": "项目目标：\n参考界面 / 文档：\n目标平台：Windows / Android / Web\n是否需要账号与权限：\n期望上线时间：",
+      "cta.tplhint": "复制后直接粘贴到对话里填空，越具体评估越准。",
+
+      "foot.note": "本页所有界面示意均为虚拟演示数据，不含真实业务信息。",
+      "foot.rights": "安森 · 独立开发者",
+
+      "toast.copied": "已复制模板，粘贴到对话里即可",
+      "toast.failed": "复制受限，请手动选择模板文本"
+    },
+
+    "zh-Hant": {
+      "meta.title": "Anson 安森 · 獨立開發者產品手冊",
+      "a11y.skip": "跳至主要內容",
+      "nav.claim": "能力主張",
+      "nav.products": "產品",
+      "nav.matrix": "技術能力",
+      "nav.service": "服務範圍",
+      "nav.promise": "效率與對接",
+      "nav.cta": "開始合作",
+
+      "hero.eyebrow": "獨立開發者 · 全端交付",
+      "hero.title": "一個人，<br>也能交付一整套產品。",
+      "hero.sub": "我是安森（Anson）。從介面設計到資料庫，從桌面用戶端到跨端同步，中小型客製專案由我一人閉環交付——需求當天就能看到可執行版本。",
+      "hero.cta1": "看兩款自研產品",
+      "hero.cta2": "檢視技術能力 &rsaquo;",
+      "hero.stat1": "已發佈的自有產品",
+      "hero.stat2": "技術方向全覆蓋",
+      "hero.stat3u": "天",
+      "hero.stat3": "從實作到發佈閉環",
+      "hero.scroll": "向下捲動",
+
+      "claim.eyebrow": "能力主張",
+      "claim.title": "小專案一人閉環，<br>大專案精準嵌入團隊。",
+      "claim.sub": "我不是「什麼都做一點」的通才，而是能在獨立交付與團隊協作兩種形態間自由切換的工程型開發者。判斷標準很直接：這件事需要一條完整的交付鏈路，還是一塊需要嚴絲合縫的拼圖。",
+      "claim.c1.tag": "獨立交付",
+      "claim.c1.title": "中小型客製專案",
+      "claim.c1.desc": "單端或雙端應用、內部管理工具、資料看板、桌面用戶端、官網與行銷頁、自動化腳本——從需求拆解到上線維運，一個人負責到底，沒有交接損耗，也沒有「等後端排期」。",
+      "claim.c1.l1": "需求拆解與原型設計",
+      "claim.c1.l2": "前端架構與介面實作",
+      "claim.c1.l3": "後端介面與資料模型",
+      "claim.c1.l4": "建置、驗證與部署上線",
+      "claim.c2.tag": "團隊協作",
+      "claim.c2.title": "大型專案中的角色",
+      "claim.c2.desc": "在團隊裡，我承擔四個支點：前端架構與元件體系、UI 設計與視覺規範、後端介面、資料層與工程化交付。可以直接對接產品經理、後端同事與測試，按契約並行推進。",
+      "claim.c2.l1": "前端架構與元件體系",
+      "claim.c2.l2": "視覺 token 與動效規範",
+      "claim.c2.l3": "介面契約逐項對齊原始碼",
+      "claim.c2.l4": "自動化驗證與發佈流水線",
+
+      "prod.eyebrow": "兩款自研產品",
+      "prod.title": "能力不靠形容詞，<br>靠能安裝的軟體。",
+      "prod.sub": "下面兩款產品從架構、介面、資料層到安裝包與發佈流程，全部由我獨立完成。它們既是作品，也是我的技術說明書。",
+      "prod.i1d": "桌面工作台 · 泳道架構圖 · 外掛宿主",
+      "prod.i2d": "跨端待辦 · 區域網路同步 · 毛玻璃介面",
+
+      "wb.tag": "產品一 · 桌面工作台",
+      "wb.meta": "Electron / 原生渲染層 / 外掛宿主",
+      "wb.lead": "面向專案團隊的桌面工作台：把「專案 / 工作流 / 團隊」三個維度的節點收進同一套模型，為每個節點配置參與人與介入時間，自動產生按人員劃分的泳道架構圖。任務內的對話、進度與帳號體系全部打通。",
+      "wb.ui.title": "iWorkBench — 星港智能協同平台",
+      "wb.ui.pill": "專案 · 工作流 · 團隊",
+      "wb.ui.side": "節點",
+      "wb.ui.n1": "需求梳理",
+      "wb.ui.n2": "原型設計",
+      "wb.ui.n3": "聯調",
+      "wb.ui.n4": "驗收",
+      "wb.ui.n5": "發佈",
+      "wb.ui.w1": "第 1 週",
+      "wb.ui.w2": "第 2 週",
+      "wb.ui.w3": "第 3 週",
+      "wb.ui.w4": "第 4 週",
+      "wb.ui.p1": "林工",
+      "wb.ui.p2": "蘇工",
+      "wb.ui.p3": "陳工",
+      "wb.ui.p4": "周工",
+      "wb.ui.a1": "林",
+      "wb.ui.a2": "蘇",
+      "wb.ui.a3": "陳",
+      "wb.ui.a4": "周",
+      "wb.ui.r1": "互動評審",
+      "wb.ui.r2": "前端實作",
+      "wb.ui.r3": "介面契約",
+      "wb.f1.t": "三維統一節點模型",
+      "wb.f1.d": "專案里程碑、工作流步驟、團隊節點共用一套資料結構，切換視角不丟上下文。里程碑子項嚴格限定在專案維度，不向外擴散。",
+      "wb.f2.t": "人員泳道架構圖",
+      "wb.f2.d": "為每個節點配置參與人與介入時間，自動產生按成員劃分的泳道視圖，誰在什麼階段進場一目瞭然。",
+      "wb.f3.t": "任務內成員對話",
+      "wb.f3.d": "資料層 → 服務層 → IPC → 渲染層四層貫通，帶樂觀更新與失敗回滾。執行緒按 (scope, ownerId, nodeId, memberId) 四元組隔離。",
+      "wb.f4.t": "帳號與團隊聯動",
+      "wb.f4.d": "邀請、撤銷邀請、刪除帳號、超管保護；成員檔案 detached 留存，團隊變動自動解綁。",
+      "wb.f5.t": "外掛宿主與市集",
+      "wb.f5.d": "plugin.json manifest、面板 postMessage 協議、命令外掛 activate 上下文 API 與權限項，擴充能力不侵入主幹。",
+      "wb.f6.t": "AI AgentBridge",
+      "wb.f6.d": "mock / openai / http / cli 多 Provider 可切換，並把節點負責人、參與人、進度等任務事實注入提示詞。",
+      "wb.s1": "Node.js 主程序（CommonJS）",
+      "wb.s2": "原生 HTML / CSS / JS 渲染層 · 無框架",
+      "wb.s3": "單檔 JSON Store · 原子寫入",
+      "wb.s4": "IPC + preload contextBridge",
+      "wb.s5": "本機 HTTP API · 驗證 · 限流",
+      "wb.s6": "C# .NET Framework 啟動器",
+      "wb.note": "<strong>工程化細節：</strong>自研約 7 KB 的 C# 啟動器只承擔啟動項職責，配合分體建置腳本與語言包精簡，安裝包體積減少約 47.7 MB。",
+
+      "dt.tag": "產品二 · 跨端待辦",
+      "dt.meta": "Windows 桌面 + Android / Java Swing / 區域網路同步",
+      "dt.lead": "桌面與手機雙端待辦備忘錄，區域網路內 PC 直連同步，用配對碼換取 token 完成驗證，資料不出內網。桌面端的毛玻璃視覺體系與系統匣常駐，是讓「隨手記」變成習慣的那部分細節。",
+      "dt.ui.title": "iDeskTodo · 我的待辦",
+      "dt.ui.side": "分類",
+      "dt.ui.all": "全部",
+      "dt.ui.today": "今天",
+      "dt.ui.week": "本週",
+      "dt.ui.done": "已完成",
+      "dt.ui.t1": "整理週例會紀要",
+      "dt.ui.t2": "核對待辦匯出範圍",
+      "dt.ui.t3": "準備客戶演示環境",
+      "dt.ui.t4": "回歸測試：雙端同步",
+      "dt.ui.t5": "更新官網演示截圖",
+      "dt.ui.m1": "文件",
+      "dt.ui.m2": "客戶 A",
+      "dt.ui.m3": "匯出前確認",
+      "dt.ui.m4": "演示",
+      "dt.ui.m5": "隔離資料",
+      "dt.ui.m6": "驗證",
+      "dt.ui.m7": "官網",
+      "dt.ui.d1": "週四",
+      "dt.ui.d2": "週五",
+      "dt.ui.ph": "待辦",
+      "dt.ui.phsub": "12 項 · 已完成 4 項",
+      "dt.ui.sync": "已與 PC 同步",
+      "dt.ui.opt": "進行中",
+      "dt.ui.opt2": "未開始",
+      "dt.ui.opt3": "已完成",
+      "dt.f1.t": "雙端原生",
+      "dt.f1.d": "桌面端 Java Swing，行動端 Android 原生工程。套件名稱保持不變以支援覆蓋安裝不丟資料，多密度圖示自適應。",
+      "dt.f2.t": "區域網路直連",
+      "dt.f2.d": "應用內嵌 WebServer 提供 REST 介面，帶區域網路綁定開關與 health 健康檢查，不依賴任何雲端帳號。",
+      "dt.f3.t": "配對碼安全",
+      "dt.f3.d": "配對碼換取 token，介面逐次驗證；401 未授權與 429 限流均有實測覆蓋。",
+      "dt.f4.t": "毛玻璃視覺體系",
+      "dt.f4.d": "自研 DialogGlass 統一元件接入 7 個對話框，深色主題 token 化；系統匣與靈動島雙形態，最小化收工作列、關閉收系統匣。",
+      "dt.f5.t": "時間範圍匯出",
+      "dt.f5.d": "建立時間或結束時間任一命中即匯出，匯出對話框把時間範圍與儲存路徑合併在一處確認。",
+      "dt.f6.t": "資料一致性",
+      "dt.f6.d": "SHA256 前後比對校驗，配合隔離 APPDATA 的測試環境，保證真實資料零污染；本機資料檔與 Android SQLite 雙端對齊。",
+      "dt.s1": "內嵌 WebServer · REST",
+      "dt.s2": "配對碼 → token 驗證",
+      "dt.s3": "官網 Pages 同步發佈",
+      "dt.s4": "Android 原生 · SQLite",
+
+      "mx.eyebrow": "技術能力矩陣",
+      "mx.title": "六個方向，<br>連成一條完整鏈路。",
+      "mx.sub": "不是並列的標籤，而是能互相打通的工程能力：介面能落到像素，介面契約能落到規格，資料能落到一致性。",
+      "mx.c1.t": "複雜前端技術",
+      "mx.c1.d": "Electron 渲染層架構、原生 DOM 元件化、CSS 主題體系與動效、捲動與互動增強、無障礙 aria。零依賴單檔頁面工程約 90 KB / 2033 行，含 27 項互動斷言與 8 種視口檢查。",
+      "mx.c1.g1": "渲染層架構",
+      "mx.c1.g2": "原生元件化",
+      "mx.c1.g3": "CSS 動效",
+      "mx.c1.g4": "無障礙",
+      "mx.c1.g5": "零依賴工程",
+      "mx.c2.t": "前端 UI 設計",
+      "mx.c2.d": "深色主題設計、毛玻璃擬態、視覺 token 體系、動效節奏、截圖驅動的像素級還原與多視口適配。",
+      "mx.c2.g1": "像素級還原",
+      "mx.c3.t": "後端開發",
+      "mx.c3.d": "Node.js 的 HTTP API、驗證、限流、SSE、Webhook 與 IPC 通道；Java 內嵌 WebServer 提供 REST 服務；分層服務設計便於替換與測試。",
+      "mx.c4.t": "資料庫 / 資料層",
+      "mx.c4.d": "JSON Store 原子寫入與正規化、舊資料相容補欄位、SQLite、雜湊比對與隔離環境的一致性校驗。",
+      "mx.c4.g1": "原子寫入",
+      "mx.c4.g2": "遷移相容",
+      "mx.c5.t": "Python",
+      "mx.c5.d": "腳本自動化、資料處理與批次處理、建置與驗證工具開發——把重複勞動固化為可重用的執行入口。",
+      "mx.c5.g1": "自動化腳本",
+      "mx.c5.g2": "批次處理",
+      "mx.c6.t": "工程化與交付",
+      "mx.c6.d": "PowerShell 建置腳本、electron-builder / jpackage / Android 原生建置、CDP 端到端驗證、GitHub Release 與 Pages 部署，以及介面契約與交付文件的逐項對齊。",
+      "mx.c6.g1": "建置流水線",
+      "mx.c6.g2": "端到端驗證",
+      "mx.c6.g3": "契約文件",
+
+      "sv.eyebrow": "服務範圍",
+      "sv.title": "能獨立承接什麼，<br>能補上哪一塊。",
+      "sv.sub": "先把邊界說清楚：一個人能閉環的範圍，我負責到底；需要多人協作的範圍，我把自己變成最省溝通成本的那一環。",
+      "sv.c1.t": "可獨立承接",
+      "sv.c1.sub": "一人閉環：從需求到上線，中途不換手",
+      "sv.c1.i1": "桌面用戶端（Windows / macOS）",
+      "sv.c1.i2": "行動端 App（Android 原生）",
+      "sv.c1.i3": "內部管理工具與資料看板",
+      "sv.c1.i4": "官網、產品頁與行銷落地頁",
+      "sv.c1.i5": "自動化腳本與資料批次處理工具",
+      "sv.c1.i6": "雙端同步、區域網路協作類小工具",
+      "sv.c2.t": "大型專案中的角色",
+      "sv.c2.sub": "按契約並行：不佔排期，交付可驗證",
+      "sv.c2.i1": "前端架構與元件體系建置",
+      "sv.c2.i2": "UI 設計與視覺規範落地",
+      "sv.c2.i3": "後端介面、驗證與限流",
+      "sv.c2.i4": "資料模型設計與遷移策略",
+      "sv.c2.i5": "建置發佈與自動化驗證",
+      "sv.c2.i6": "可對接產品、後端與測試",
+      "sv.flow.title": "交付流程",
+      "sv.s1.t": "需求拆解",
+      "sv.s1.d": "截圖、文件或口述都能啟動。當天給出範圍拆解、週期評估與風險點。",
+      "sv.s2.t": "原型與 UI",
+      "sv.s2.d": "先出關鍵頁面原型與視覺方向，對齊審美再動手寫程式。",
+      "sv.s3.t": "架構與資料模型",
+      "sv.s3.d": "技術選型、資料結構、介面契約一次定清，避免後期返工。",
+      "sv.s4.t": "迭代開發",
+      "sv.s4.d": "按版本推進，可日更；每天都能拿到可執行的中間版本。",
+      "sv.s5.t": "驗證與打包",
+      "sv.s5.d": "端到端斷言、多視口檢查、安裝包建置，編譯零警告才算完成。",
+      "sv.s6.t": "上線與文件",
+      "sv.s6.d": "部署上線，介面契約與交付說明逐項對齊原始碼後再交接。",
+
+      "pr.eyebrow": "效率與對接",
+      "pr.title": "當天可見，<br>逐日可驗。",
+      "pr.sub": "兩款產品的版本節奏就是實證：v1.1.0 雙端同步 → v1.2.0 Web 聯動核查 → v1.3.1 彈窗捲動改造 → v1.3.2 最小化修復。每一次定位、修復、編譯零警告、打包、安裝、驗證與官網同步，都發生在同一天。",
+      "pr.l1": "截圖、文件、口述均可啟動，不需要先寫完整需求書",
+      "pr.l2": "每日同步進度，交付可執行的中間版本而非截圖",
+      "pr.l3": "介面契約、交付說明與原始碼逐項對齊",
+      "pr.l4": "改動即時可驗證：自動化斷言先跑通，再談完成",
+      "pr.m1.l": "首次回應",
+      "pr.m1.v": "24 小時內",
+      "pr.m2.l": "可執行首版",
+      "pr.m2.v": "當天",
+      "pr.m3.l": "版本迭代節奏",
+      "pr.m3.v": "按天計",
+      "pr.foot": "條形長度表示相對常規外包排期的壓縮程度，越接近右端越快。",
+
+      "cta.eyebrow": "開始合作",
+      "cta.title": "把需求發過來，<br>今天就看到第一版。",
+      "cta.sub": "沿用你收到這份手冊的對話視窗即可。告訴我目標、參考截圖或現有文件，我會在 24 小時內回覆範圍評估與排期。",
+      "cta.btn": "複製需求速填範本",
+      "cta.btn2": "回顧技術能力",
+      "cta.tpl": "專案目標：\n參考介面 / 文件：\n目標平台：Windows / Android / Web\n是否需要帳號與權限：\n期望上線時間：",
+      "cta.tplhint": "複製後直接貼到對話裡填空，越具體評估越準。",
+
+      "foot.note": "本頁所有介面示意均為虛擬演示資料，不含真實業務資訊。",
+      "foot.rights": "安森 · 獨立開發者",
+
+      "toast.copied": "已複製範本，貼到對話裡即可",
+      "toast.failed": "複製受限，請手動選取範本文字"
+    },
+    "en": {
+      "meta.title": "Anson · Independent Developer Product Manual",
+      "a11y.skip": "Skip to content",
+      "nav.claim": "Approach",
+      "nav.products": "Products",
+      "nav.matrix": "Capabilities",
+      "nav.service": "Services",
+      "nav.promise": "Speed",
+      "nav.cta": "Work with me",
+
+      "hero.eyebrow": "Independent developer · Full-stack delivery",
+      "hero.title": "One person.<br>A whole product, delivered.",
+      "hero.sub": "I am Anson. From interface design to database, from desktop clients to cross-device sync — small and mid-sized custom projects are delivered end to end by one person, with a runnable build the same day.",
+      "hero.cta1": "See the two products",
+      "hero.cta2": "View capabilities &rsaquo;",
+      "hero.stat1": "Shipped products of my own",
+      "hero.stat2": "Technical domains covered",
+      "hero.stat3u": "day",
+      "hero.stat3": "From build to release",
+      "hero.scroll": "Scroll",
+
+      "claim.eyebrow": "Approach",
+      "claim.title": "Solo on small builds.<br>Surgical inside big teams.",
+      "claim.sub": "I am not a generalist who does a bit of everything. I am an engineer who moves between two modes: owning an entire delivery chain, or becoming the piece that fits a large team without friction. The only question is whether this job needs a whole pipeline or a single, precisely shaped part.",
+      "claim.c1.tag": "Solo delivery",
+      "claim.c1.title": "Small and mid-sized projects",
+      "claim.c1.desc": "Single or dual-platform apps, internal tools, data dashboards, desktop clients, marketing sites, automation scripts — from requirement breakdown to live operations, one person stays on it. No handover loss, and no waiting on a backend queue.",
+      "claim.c1.l1": "Requirement breakdown and prototyping",
+      "claim.c1.l2": "Frontend architecture and interface build",
+      "claim.c1.l3": "Backend APIs and data models",
+      "claim.c1.l4": "Build, verification and deployment",
+      "claim.c2.tag": "Team mode",
+      "claim.c2.title": "The role inside a large project",
+      "claim.c2.desc": "In a team I hold four points: frontend architecture and component systems, UI design and visual standards, backend APIs, and the data layer with engineering delivery. I work directly with product managers, backend engineers and QA, advancing in parallel against a written contract.",
+      "claim.c2.l1": "Frontend architecture and components",
+      "claim.c2.l2": "Visual tokens and motion standards",
+      "claim.c2.l3": "API contracts aligned line by line with source",
+      "claim.c2.l4": "Automated verification and release pipeline",
+
+      "prod.eyebrow": "Two products, built alone",
+      "prod.title": "Capability is not an adjective.<br>It ships as installable software.",
+      "prod.sub": "Both products below were built end to end by me: architecture, interface, data layer, installers and release process. They are the portfolio, and they are the technical documentation.",
+      "prod.i1d": "Desktop workbench · swimlanes · plugin host",
+      "prod.i2d": "Cross-device to-dos · LAN sync · frosted glass",
+
+      "wb.tag": "Product one · Desktop workbench",
+      "wb.meta": "Electron / native renderer / plugin host",
+      "wb.lead": "A desktop workbench for project teams: nodes from three dimensions — project, workflow and team — live in one model. Assign participants and entry timing to each node and a per-person swimlane architecture diagram is generated automatically. In-task conversations, progress and accounts are all connected.",
+      "wb.ui.title": "iWorkBench — Starport Collaboration Hub",
+      "wb.ui.pill": "Project · Workflow · Team",
+      "wb.ui.side": "Nodes",
+      "wb.ui.n1": "Discovery",
+      "wb.ui.n2": "Prototype",
+      "wb.ui.n3": "Integration",
+      "wb.ui.n4": "Acceptance",
+      "wb.ui.n5": "Release",
+      "wb.ui.w1": "Week 1",
+      "wb.ui.w2": "Week 2",
+      "wb.ui.w3": "Week 3",
+      "wb.ui.w4": "Week 4",
+      "wb.ui.p1": "Lin",
+      "wb.ui.p2": "Su",
+      "wb.ui.p3": "Chen",
+      "wb.ui.p4": "Zhou",
+      "wb.ui.a1": "L",
+      "wb.ui.a2": "S",
+      "wb.ui.a3": "C",
+      "wb.ui.a4": "Z",
+      "wb.ui.r1": "UX review",
+      "wb.ui.r2": "Frontend build",
+      "wb.ui.r3": "API contract",
+      "wb.f1.t": "Unified three-dimension model",
+      "wb.f1.d": "Project milestones, workflow steps and team nodes share one data structure, so switching perspective never loses context. Milestone children stay strictly inside the project dimension.",
+      "wb.f2.t": "Per-person swimlanes",
+      "wb.f2.d": "Assign participants and entry time to every node and the swimlane view builds itself: who joins at which stage, at a glance.",
+      "wb.f3.t": "Member conversations in a task",
+      "wb.f3.d": "Data layer to service layer to IPC to renderer, connected end to end with optimistic updates and rollback. Threads isolated by the tuple (scope, ownerId, nodeId, memberId).",
+      "wb.f4.t": "Accounts tied to teams",
+      "wb.f4.d": "Invite, revoke invite, delete account, super-admin protection. Member profiles are kept detached and unbound automatically when teams change.",
+      "wb.f5.t": "Plugin host and marketplace",
+      "wb.f5.d": "plugin.json manifest, panel postMessage protocol, command plugin activate context API and permission entries — extensions never intrude on the core.",
+      "wb.f6.t": "AI AgentBridge",
+      "wb.f6.d": "Switchable mock / openai / http / cli providers, with task facts such as owners, participants and progress injected into the prompt.",
+      "wb.s1": "Node.js main process (CommonJS)",
+      "wb.s2": "Native HTML / CSS / JS renderer · no framework",
+      "wb.s3": "Single-file JSON store · atomic writes",
+      "wb.s4": "IPC + preload contextBridge",
+      "wb.s5": "Local HTTP API · auth · rate limiting",
+      "wb.s6": "C# .NET Framework launcher",
+      "wb.note": "<strong>Engineering detail:</strong> a self-built ~7 KB C# launcher carries only the startup entry, combined with split build scripts and trimmed language packs, cutting the installer by about 47.7 MB.",
+
+      "dt.tag": "Product two · Cross-device to-dos",
+      "dt.meta": "Windows desktop + Android / Java Swing / LAN sync",
+      "dt.lead": "A two-device to-do and memo app. Desktop and phone sync directly over the local network — a pairing code is exchanged for a token, and data never leaves the intranet. The frosted-glass visual system and tray residency on desktop are the details that turn quick notes into a habit.",
+      "dt.ui.title": "iDeskTodo · My To-dos",
+      "dt.ui.side": "Lists",
+      "dt.ui.all": "All",
+      "dt.ui.today": "Today",
+      "dt.ui.week": "This week",
+      "dt.ui.done": "Done",
+      "dt.ui.t1": "Write up weekly sync notes",
+      "dt.ui.t2": "Confirm export scope",
+      "dt.ui.t3": "Prepare demo environment",
+      "dt.ui.t4": "Regression: two-device sync",
+      "dt.ui.t5": "Refresh site screenshots",
+      "dt.ui.m1": "Docs",
+      "dt.ui.m2": "Client A",
+      "dt.ui.m3": "Check before export",
+      "dt.ui.m4": "Demo",
+      "dt.ui.m5": "Isolated data",
+      "dt.ui.m6": "Verification",
+      "dt.ui.m7": "Website",
+      "dt.ui.d1": "Thu",
+      "dt.ui.d2": "Fri",
+      "dt.ui.ph": "To-dos",
+      "dt.ui.phsub": "12 items · 4 done",
+      "dt.ui.sync": "Synced with PC",
+      "dt.ui.opt": "In progress",
+      "dt.ui.opt2": "Not started",
+      "dt.ui.opt3": "Done",
+      "dt.f1.t": "Native on both sides",
+      "dt.f1.d": "Java Swing on desktop, a native Android project on mobile. Package name kept stable so over-installs never lose data; density-aware icons adapt on their own.",
+      "dt.f2.t": "Direct LAN connection",
+      "dt.f2.d": "An embedded WebServer exposes REST endpoints with a LAN binding switch and a health check. No cloud account involved.",
+      "dt.f3.t": "Pairing-code security",
+      "dt.f3.d": "A pairing code buys a token; every request is authorised. Both 401 unauthorised and 429 rate-limited paths are covered by real tests.",
+      "dt.f4.t": "Frosted-glass visual system",
+      "dt.f4.d": "A self-built DialogGlass component is wired into seven dialogs with a tokenised dark theme; tray and dynamic-island forms, minimising to the taskbar and closing to the tray.",
+      "dt.f5.t": "Time-range export",
+      "dt.f5.d": "Export when either creation or completion time falls in range, with the range and save path confirmed in a single dialog.",
+      "dt.f6.t": "Data consistency",
+      "dt.f6.d": "SHA256 comparisons before and after every run, plus an isolated APPDATA test environment, keep real data untouched; local data files and Android SQLite stay aligned.",
+      "dt.s1": "Embedded WebServer · REST",
+      "dt.s2": "Pairing code → token auth",
+      "dt.s3": "Site published via Pages",
+      "dt.s4": "Native Android · SQLite",
+
+      "mx.eyebrow": "Capability matrix",
+      "mx.title": "Six directions,<br>one connected chain.",
+      "mx.sub": "Not a list of parallel labels, but engineering skills that connect: interfaces that resolve to the pixel, APIs that resolve to a contract, data that resolves to consistency.",
+      "mx.c1.t": "Advanced frontend",
+      "mx.c1.d": "Electron renderer architecture, hand-built DOM components, CSS theme systems and motion, scroll and interaction work, accessible aria. A zero-dependency single-file build of about 90 KB / 2,033 lines, with 27 interaction assertions across 8 viewports.",
+      "mx.c1.g1": "Renderer architecture",
+      "mx.c1.g2": "Native components",
+      "mx.c1.g3": "CSS motion",
+      "mx.c1.g4": "Accessibility",
+      "mx.c1.g5": "Zero dependency",
+      "mx.c2.t": "Frontend UI design",
+      "mx.c2.d": "Dark theme design, frosted glass, visual token systems, motion pacing, screenshot-driven pixel-level fidelity and multi-viewport adaptation.",
+      "mx.c2.g1": "Pixel fidelity",
+      "mx.c3.t": "Backend",
+      "mx.c3.d": "Node.js HTTP APIs, auth, rate limiting, SSE, webhooks and IPC channels; a Java embedded WebServer for REST; layered services that stay replaceable and testable.",
+      "mx.c4.t": "Database and data layer",
+      "mx.c4.d": "JSON store with atomic writes and normalisation, legacy-compatible field backfill, SQLite, hash comparison and consistency checks in isolated environments.",
+      "mx.c4.g1": "Atomic writes",
+      "mx.c4.g2": "Migration compatibility",
+      "mx.c5.t": "Python",
+      "mx.c5.d": "Scripted automation, data processing and batch jobs, build and verification tooling — turning repeated manual work into reusable entry points.",
+      "mx.c5.g1": "Automation",
+      "mx.c5.g2": "Batch processing",
+      "mx.c6.t": "Engineering and delivery",
+      "mx.c6.d": "PowerShell build scripts, electron-builder / jpackage / native Android builds, CDP end-to-end checks, GitHub Release and Pages deployment, plus API contracts and delivery docs aligned line by line with source.",
+      "mx.c6.g1": "Build pipeline",
+      "mx.c6.g2": "End-to-end checks",
+      "mx.c6.g3": "Contract docs",
+
+      "sv.eyebrow": "Services",
+      "sv.title": "What I can own,<br>and where I fit in.",
+      "sv.sub": "The boundary stated plainly: whatever one person can close, I own to the end. Where several people are needed, I become the part that costs the team the least communication.",
+      "sv.c1.t": "Delivered solo",
+      "sv.c1.sub": "One person, no handover, from brief to launch",
+      "sv.c1.i1": "Desktop clients (Windows / macOS)",
+      "sv.c1.i2": "Mobile apps (native Android)",
+      "sv.c1.i3": "Internal tools and data dashboards",
+      "sv.c1.i4": "Marketing sites and landing pages",
+      "sv.c1.i5": "Automation scripts and data batch tools",
+      "sv.c1.i6": "Two-device sync and LAN collaboration tools",
+      "sv.c2.t": "Inside a large project",
+      "sv.c2.sub": "Parallel by contract: no schedule taken, verifiable delivery",
+      "sv.c2.i1": "Frontend architecture and component systems",
+      "sv.c2.i2": "UI design and visual standards",
+      "sv.c2.i3": "Backend APIs, auth and rate limiting",
+      "sv.c2.i4": "Data modelling and migration strategy",
+      "sv.c2.i5": "Build, release and automated verification",
+      "sv.c2.i6": "Direct interface with product, backend and QA",
+      "sv.flow.title": "Delivery process",
+      "sv.s1.t": "Requirement breakdown",
+      "sv.s1.d": "Screenshots, documents or a spoken brief all work. Same-day scope breakdown, estimate and risk list.",
+      "sv.s2.t": "Prototype and UI",
+      "sv.s2.d": "Key screens and visual direction first — the look is agreed before any code is written.",
+      "sv.s3.t": "Architecture and data model",
+      "sv.s3.d": "Tech choices, data structures and API contracts settled once, so later work does not loop back.",
+      "sv.s4.t": "Iterative development",
+      "sv.s4.d": "Versioned and fast: a runnable intermediate build every day.",
+      "sv.s5.t": "Verification and packaging",
+      "sv.s5.d": "End-to-end assertions, multi-viewport checks, installer builds — zero compile warnings before anything counts as done.",
+      "sv.s6.t": "Launch and documentation",
+      "sv.s6.d": "Deployment, then API contracts and delivery notes aligned line by line with the source before handover.",
+
+      "pr.eyebrow": "Speed and collaboration",
+      "pr.title": "Visible today.<br>Provable every day.",
+      "pr.sub": "The release cadence of both products is the proof: v1.1.0 two-device sync, v1.2.0 web linkage checks, v1.3.1 dialog scrolling rework, v1.3.2 minimise fix. Each round of locating, fixing, compiling with zero warnings, packaging, installing, verifying and syncing the site happened within a single day.",
+      "pr.l1": "Screenshots, documents or a spoken brief are enough to start",
+      "pr.l2": "Daily progress, delivered as runnable builds rather than screenshots",
+      "pr.l3": "API contracts and delivery notes aligned with source",
+      "pr.l4": "Every change verifiable: automated assertions pass before anything is called done",
+      "pr.m1.l": "First response",
+      "pr.m1.v": "Within 24h",
+      "pr.m2.l": "First runnable build",
+      "pr.m2.v": "Same day",
+      "pr.m3.l": "Release cadence",
+      "pr.m3.v": "Daily",
+      "pr.foot": "Bar length shows compression against a typical outsourcing schedule — further right is faster.",
+
+      "cta.eyebrow": "Let us start",
+      "cta.title": "Send the brief.<br>See version one today.",
+      "cta.sub": "Use the same conversation window where you received this manual. Tell me the goal, share reference screenshots or existing documents, and I will reply with scope and schedule within 24 hours.",
+      "cta.btn": "Copy the brief template",
+      "cta.btn2": "Review capabilities",
+      "cta.tpl": "Goal:\nReferences / documents:\nTarget platform: Windows / Android / Web\nAccounts and permissions required:\nExpected launch date:",
+      "cta.tplhint": "Paste it into the chat and fill in the blanks — the more specific, the sharper the estimate.",
+
+      "foot.note": "All interface mockups on this page use fictional demo data and contain no real business information.",
+      "foot.rights": "Anson · Independent developer",
+
+      "toast.copied": "Template copied — paste it into the chat",
+      "toast.failed": "Copy blocked — please select the template manually"
+    }
+  };
+
+  var ARIA = {
+    "zh-Hans": {
+      wb: "iWorkBench 工作台界面示意，包含节点树与按人员划分的泳道架构图，数据为虚拟演示数据",
+      dtw: "iDeskTodo 桌面端界面示意，包含分类侧栏与待办列表，数据为虚拟演示数据",
+      dtp: "iDeskTodo Android 端界面示意，毛玻璃卡片待办，数据为虚拟演示数据"
+    },
+    "zh-Hant": {
+      wb: "iWorkBench 工作台介面示意，包含節點樹與按人員劃分的泳道架構圖，資料為虛擬演示資料",
+      dtw: "iDeskTodo 桌面端介面示意，包含分類側欄與待辦清單，資料為虛擬演示資料",
+      dtp: "iDeskTodo Android 端介面示意，毛玻璃卡片待辦，資料為虛擬演示資料"
+    },
+    "en": {
+      wb: "iWorkBench interface mockup with a node tree and a per-person swimlane diagram, using fictional demo data",
+      dtw: "iDeskTodo desktop interface mockup with a list sidebar and to-do items, using fictional demo data",
+      dtp: "iDeskTodo Android interface mockup with frosted-glass to-do cards, using fictional demo data"
+    }
+  };
+
+  var LANGS = ["zh-Hans", "zh-Hant", "en"];
+  var reduce = false;
+  try {
+    reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {
+    reduce = false;
+  }
+
+  function detectLang() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem("anson-lang");
+    } catch (e) {}
+    if (saved && I18N[saved]) return saved;
+    var nav = (navigator.language || "zh-Hans").toLowerCase();
+    if (nav.indexOf("zh") === 0) {
+      if (nav.indexOf("tw") > -1 || nav.indexOf("hk") > -1 || nav.indexOf("mo") > -1 || nav.indexOf("hant") > -1) {
+        return "zh-Hant";
+      }
+      return "zh-Hans";
+    }
+    return "en";
+  }
+
+  var current = "zh-Hans";
+  var tplText = document.getElementById("tplText");
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "zh-Hans";
+    current = lang;
+    var dict = I18N[lang];
+    document.documentElement.setAttribute("lang", lang);
+    document.title = dict["meta.title"];
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (typeof dict[key] === "string") nodes[i].innerHTML = dict[key];
+    }
+
+    var ariaDict = ARIA[lang] || ARIA["zh-Hans"];
+    var wb = document.querySelector(".wb-frame");
+    var dtw = document.querySelector(".win");
+    var dtp = document.querySelector(".phone");
+    if (wb) wb.setAttribute("aria-label", ariaDict.wb);
+    if (dtw) dtw.setAttribute("aria-label", ariaDict.dtw);
+    if (dtp) dtp.setAttribute("aria-label", ariaDict.dtp);
+
+    var btns = document.querySelectorAll("[data-lang]");
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute("data-lang") === lang;
+      btns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) btns[j].classList.add("is-on");
+      else btns[j].classList.remove("is-on");
+    }
+
+    try {
+      localStorage.setItem("anson-lang", lang);
+    } catch (e) {}
+  }
+
+  var langBtns = document.querySelectorAll("[data-lang]");
+  for (var k = 0; k < langBtns.length; k++) {
+    langBtns[k].addEventListener("click", function () {
+      applyLang(this.getAttribute("data-lang"));
+    });
+  }
+
+  applyLang(detectLang());
+
+  var navEl = document.getElementById("nav");
+  var lastScrolled = null;
+  function onScroll() {
+    var s = window.pageYOffset || document.documentElement.scrollTop;
+    var scrolled = s > 8;
+    if (scrolled !== lastScrolled) {
+      if (scrolled) navEl.classList.add("is-scrolled");
+      else navEl.classList.remove("is-scrolled");
+      lastScrolled = scrolled;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function showToast(msg) {
+    var toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2800);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var tplBtn = document.getElementById("tplBtn");
+  var tplBox = document.getElementById("tplBox");
+  if (tplBtn) {
+    tplBtn.addEventListener("click", function () {
+      tplBox.classList.add("is-open");
+      var text = tplText ? tplText.textContent : "";
+      var done = function (ok) {
+        showToast(I18N[current][ok ? "toast.copied" : "toast.failed"]);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }).catch(function () {
+          done(fallbackCopy(text));
+        });
+      } else {
+        done(fallbackCopy(text));
+      }
+    });
+  }
+
+  var revealEls = document.querySelectorAll(".reveal");
+
+  if (reduce) {
+    for (var r = 0; r < revealEls.length; r++) revealEls[r].classList.add("in");
+    var counts0 = document.querySelectorAll("[data-count]");
+    for (var c0 = 0; c0 < counts0.length; c0++) {
+      counts0[c0].textContent = String(counts0[c0].getAttribute("data-count"));
+    }
+    var fills0 = document.querySelectorAll(".meter-fill");
+    for (var f0 = 0; f0 < fills0.length; f0++) {
+      fills0[f0].style.width = (fills0[f0].getAttribute("data-fill") || "0") + "%";
+    }
+  } else if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("in");
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+    for (var m = 0; m < revealEls.length; m++) io.observe(revealEls[m]);
+
+    function countUp(el) {
+      var target = parseFloat(el.getAttribute("data-count")) || 0;
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / 1100, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) window.requestAnimationFrame(step);
+        else el.textContent = String(target);
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    var statsIo = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        var el = entries[i].target;
+        var nums = el.querySelectorAll("[data-count]");
+        for (var n = 0; n < nums.length; n++) countUp(nums[n]);
+        var bars = el.querySelectorAll(".meter-fill");
+        for (var b = 0; b < bars.length; b++) {
+          (function (bar, idx) {
+            setTimeout(function () {
+              bar.style.width = (bar.getAttribute("data-fill") || "0") + "%";
+            }, 120 * idx);
+          })(bars[b], b);
+        }
+        statsIo.unobserve(el);
+      }
+    }, { threshold: 0.3 });
+
+    var statsWrap = document.querySelector(".hero-stats");
+    var metersWrap = document.querySelector(".meters");
+    if (statsWrap) statsIo.observe(statsWrap);
+    if (metersWrap) statsIo.observe(metersWrap);
+  } else {
+    for (var q = 0; q < revealEls.length; q++) revealEls[q].classList.add("in");
+    var fills1 = document.querySelectorAll(".meter-fill");
+    for (var f1 = 0; f1 < fills1.length; f1++) {
+      fills1[f1].style.width = (fills1[f1].getAttribute("data-fill") || "0") + "%";
+    }
+  }
+})();
+</script>
+</body>
+</html>
