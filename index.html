@@ -239,6 +239,103 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
   display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--gray)}
 .f-base .f-copy{margin-left:auto}
 .f-langs{display:flex;gap:14px;flex-wrap:wrap}
+/* ================= v6: Apple highlights carousel (module A) ================= */
+.hl{background:#f5f5f7;padding:104px 0 132px;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.06);
+  --hl-pad:max(24px,calc((100vw - 1120px) / 2 + 24px));--hl-card:min(1120px,calc(100vw - 2 * var(--hl-pad)))}
+.hl-head{width:100%;margin:0 auto 48px;padding:0 var(--hl-pad);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hl-head h2{font-size:clamp(32px,4.4vw,48px);line-height:1.0833;font-weight:600;letter-spacing:-.003em;color:#1d1d1f}
+.hl-link{font-size:17px;line-height:1.47059;font-weight:400;color:#06c;text-decoration:none;white-space:nowrap;flex:0 0 auto;padding-bottom:4px}
+.hl-link:hover{text-decoration:underline}
+.hl-rail{width:100%;overflow:hidden}
+.hl-track{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  padding:0 var(--hl-pad);scroll-padding-left:var(--hl-pad);scrollbar-width:none;-ms-overflow-style:none;outline:none}
+.hl-track::-webkit-scrollbar{display:none;height:0}
+.hl-card{position:relative;flex:0 0 var(--hl-card);aspect-ratio:1260 / 612;border-radius:28px;overflow:clip;
+  scroll-snap-align:start;background:#101012;color:#f5f5f7;cursor:pointer;isolation:isolate}
+.hl-card:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+.hl-card .hl-art{position:absolute;inset:0;z-index:0;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),
+                   repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card .hl-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.46) 0%,rgba(0,0,0,.06) 46%,rgba(0,0,0,.42) 100%)}
+.hl-card:nth-child(1) .hl-art{background-color:#11131c;background-image:radial-gradient(120% 130% at 18% 12%,#3d4d92 0%,#14161f 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card:nth-child(2) .hl-art{background-color:#150f18;background-image:radial-gradient(120% 130% at 82% 10%,#833f6f 0%,#1b1220 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card:nth-child(3) .hl-art{background-color:#0b1113;background-image:radial-gradient(120% 130% at 20% 88%,#1f7a72 0%,#0d1517 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card:nth-child(4) .hl-art{background-color:#100d0a;background-image:radial-gradient(120% 130% at 78% 82%,#965e22 0%,#17130d 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card:nth-child(5) .hl-art{background-color:#0b0e14;background-image:radial-gradient(120% 130% at 26% 20%,#33679c 0%,#0e1420 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card:nth-child(6) .hl-art{background-color:#0e0d18;background-image:radial-gradient(120% 130% at 74% 26%,#63519c 0%,#131224 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px)}
+.hl-card .hl-num{position:absolute;right:40px;bottom:14px;z-index:1;font-size:clamp(72px,9vw,132px);line-height:1;
+  font-weight:600;letter-spacing:-.045em;color:rgba(255,255,255,.1);pointer-events:none}
+.hl-card .hl-cap{position:absolute;top:48px;left:0;right:0;z-index:1;padding:0 56px;text-align:center;pointer-events:none}
+.hl-card .hl-cap h3{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:.007em;color:rgba(255,255,255,.94)}
+.hl-card .hl-cap p{margin:14px auto 0;max-width:50ch;font-size:17px;line-height:1.47059;color:rgba(255,255,255,.7)}
+.hl-dots{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:58px;padding:0 16px}
+.hl-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.42);cursor:pointer;
+  transition:width .25s linear,background-color .25s linear}
+.hl-dot:hover{background:rgba(0,0,0,.6)}
+.hl-dot.on{width:47px;background:#29292a}
+/* ================= v6: product viewer, tab-linked big image (module B) ================= */
+.pv-grid{max-width:var(--shell-wide);margin:0 auto;padding:0 22px;display:grid;
+  grid-template-columns:minmax(280px,392px) minmax(0,1fr);gap:56px;align-items:center}
+.pv-tabs{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%}
+.pv-tab{width:auto;max-width:100%;text-align:left;border:0;padding:0;margin:0;cursor:pointer;border-radius:28px;
+  background:rgba(232,232,237,.92);color:#1d1d1f;font-family:inherit;
+  transition:background-color .25s linear,width .42s cubic-bezier(.3,0,.2,1)}
+.pv-tab:hover{background:rgba(224,224,230,.96)}
+.pv-row{display:flex;align-items:center;gap:12px;height:56px;padding:0 32px 0 14px;
+  font-size:17px;line-height:25px;font-weight:600;letter-spacing:0}
+.pv-plus{position:relative;flex:0 0 24px;width:24px;height:24px;border-radius:50%;
+  border:1px solid currentColor;opacity:.9}
+.pv-plus::before,.pv-plus::after{content:"";position:absolute;left:50%;top:50%;background:currentColor}
+.pv-plus::before{width:11px;height:1.5px;transform:translate(-50%,-50%)}
+.pv-plus::after{width:1.5px;height:11px;transform:translate(-50%,-50%);transition:transform .25s var(--ease),opacity .2s linear}
+.pv-tab.on .pv-plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.pv-body{display:block;max-height:0;opacity:0;overflow:hidden;font-size:17px;line-height:25px;font-weight:400;
+  padding:0 28px;color:#424245;
+  transition:max-height .42s cubic-bezier(.3,0,.2,1),opacity .22s linear,padding-bottom .42s cubic-bezier(.3,0,.2,1)}
+.pv-tab:not(.on) .pv-body{width:0;max-height:0;opacity:0;padding-left:0;padding-right:0}
+.pv-tab.on{width:100%;background:rgba(232,232,237,.72)}
+.pv-tab.on .pv-body{max-height:260px;opacity:1;padding-bottom:22px}
+.pv-stage{position:relative;width:100%;aspect-ratio:1279 / 800;border-radius:28px;overflow:hidden;
+  background:#0c0c0e;border:1px solid rgba(0,0,0,.08)}
+.pv-stage.pv-contain{aspect-ratio:4 / 3;background:linear-gradient(180deg,#fafbfc 0%,#eef0f4 100%)}
+.pv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  opacity:0;transition:none;display:block}
+.pv-contain .pv-img{object-fit:contain;padding:26px 20px}
+.pv-img.on{opacity:1;transition:opacity .22s cubic-bezier(.4,0,.2,1)}
+.tone-dark .pv-tab,.tone-dark-2 .pv-tab{background:rgba(255,255,255,.1);color:#f5f5f7}
+.tone-dark .pv-tab:hover,.tone-dark-2 .pv-tab:hover{background:rgba(255,255,255,.15)}
+.tone-dark .pv-tab.on,.tone-dark-2 .pv-tab.on{background:rgba(255,255,255,.18);color:#fff}
+.tone-dark .pv-body,.tone-dark-2 .pv-body{color:rgba(245,245,247,.72)}
+.tone-dark .pv-stage,.tone-dark-2 .pv-stage{background:#08080a;border-color:rgba(255,255,255,.14);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 .5px rgba(255,255,255,.06)}
+.pv-sec{padding:64px 0 0}
+@media (max-width:1068px){
+  .hl{padding:88px 0 104px}
+  .hl-head{margin-bottom:36px}
+  .pv-grid{grid-template-columns:1fr;gap:30px}
+  .pv-stage{order:-1}
+  .pv-tab,.pv-tab.on{width:100%}
+  .pv-sec{padding:44px 0 0}
+}
+@media (max-width:734px){
+  .hl{padding:72px 0 88px}
+  .hl{--hl-pad:24px;--hl-card:calc(100vw - 48px)}
+  .hl-head{flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:28px}
+  .hl-link{font-size:15px;padding-bottom:0}
+  .hl-card{aspect-ratio:4 / 5}
+  .hl-card .hl-cap{top:28px;padding:0 22px}
+  .hl-card .hl-cap h3{font-size:21px;line-height:1.2857}
+  .hl-card .hl-cap p{font-size:15px;line-height:1.4;margin-top:10px}
+  .hl-card .hl-num{right:22px;bottom:10px}
+  .hl-dots{margin-top:32px}
+  .pv-sec{padding:96px 0}
+  .pv-tabs{gap:10px}
+  .pv-row{height:52px;font-size:16px;padding:0 18px 0 14px;gap:10px}
+  .pv-body{padding:0 20px;font-size:16px;line-height:24px}
+  .pv-tab.on .pv-body{padding-bottom:18px}
+  .pv-stage{border-radius:22px}
+}
 /* ---------- reveal animation ---------- */
 .reveal{opacity:0;transform:translateY(26px);
   transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -494,46 +591,79 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
   </div>
   <figure class="hero-visual reveal">
     <div class="frame">
-      <img src="assets/workbench-overview.png" width="1600" height="1000" alt="iWorkBench 总览仪表盘与工作节点图谱截图" loading="eager">
+      <img src="assets/workbench-overview.png" width="1279" height="800" alt="iWorkBench 总览仪表盘与工作节点图谱截图" loading="eager">
     </div>
     <figcaption class="shot-cap" data-i18n="hero.cap">iWorkBench 总览视图：左侧是集合导航，主区域是项目总览与工作节点图谱。截图来自隔离演示环境生成的演示数据。</figcaption>
   </figure>
 
 </section>
-<!-- ============ icon summary rail ============ -->
-<div class="rail-block" aria-label="Capability summary">
-  <p class="rail-title" data-i18n="rail.head">能力摘要</p>
-  <div class="rail-wrap">
-    <div class="rail-track">
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 9v11"/></svg></span>
-        <h3 data-i18n="rail.1.t">前端与 UI 设计</h3><p data-i18n="rail.1.d">交互细节与视觉规则一起给</p>
+<!-- ============ capability highlights carousel (v6) ============ -->
+<section class="hl" id="highlights" aria-label="Capability highlights">
+  <div class="hl-head">
+    <h2 data-i18n="hl.head">六项能力，一次刷完</h2>
+    <a class="hl-link" href="#capabilities" data-i18n="hl.link">查看能力清单</a>
+  </div>
+  <div class="hl-rail">
+    <div class="hl-track" data-hl tabindex="0" aria-label="Capability carousel">
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="1 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">01</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.1.t">前端架构</h3>
+          <p data-i18n="hl.1.d">复杂交互、状态管理与性能预算，按设计与工程同一套规则落地。</p>
+        </div>
       </article>
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9"/><circle cx="18" cy="17" r="2.4"/></svg></span>
-        <h3 data-i18n="rail.2.t">后端接口</h3><p data-i18n="rail.2.d">REST、SSE、Webhook 与鉴权</p>
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="2 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">02</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.2.t">UI 设计</h3>
+          <p data-i18n="hl.2.d">版式、层级与动效在一次交付里定好，不用二次对齐像素。</p>
+        </div>
       </article>
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg></span>
-        <h3 data-i18n="rail.3.t">数据层</h3><p data-i18n="rail.3.d">建模、迁移、导出与隔离</p>
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="3 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">03</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.3.t">后端接口</h3>
+          <p data-i18n="hl.3.d">REST、SSE 与鉴权，接口契约先写清楚，再写实现。</p>
+        </div>
       </article>
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg></span>
-        <h3 data-i18n="rail.4.t">桌面端</h3><p data-i18n="rail.4.d">Electron 与 Java Swing 打包</p>
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="4 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">04</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.4.t">数据层</h3>
+          <p data-i18n="hl.4.d">建模、迁移与导出，数据边界与隔离从结构上定好。</p>
+        </div>
       </article>
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 5.5h3M9.5 18.5h5"/></svg></span>
-        <h3 data-i18n="rail.5.t">移动端</h3><p data-i18n="rail.5.d">Android 原生与局域网同步</p>
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="5 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">05</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.5.t">Python 脚本化</h3>
+          <p data-i18n="hl.5.d">把重复劳动写成工具链，验证、打包与巡检都能自动跑。</p>
+        </div>
       </article>
-      <article class="rail-card">
-        <span class="rail-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H6.5A2.5 2.5 0 0 0 4 9.5v7A2.5 2.5 0 0 0 6.5 19h7A2.5 2.5 0 0 0 16 16.5V14"/><path d="M12.5 4H20v7.5"/><path d="M20 4l-9.5 9.5"/></svg></span>
-        <h3 data-i18n="rail.6.t">自动化脚本</h3><p data-i18n="rail.6.d">Python 工具链与验证流水</p>
+      <article class="hl-card" tabindex="0" role="group" aria-roledescription="slide" aria-label="6 / 6">
+        <span class="hl-art" aria-hidden="true"></span>
+        <span class="hl-num" aria-hidden="true">06</span>
+        <div class="hl-cap">
+          <h3 data-i18n="hl.6.t">工程交付</h3>
+          <p data-i18n="hl.6.d">从安装包到说明文档，交付到别人能直接用的那一步。</p>
+        </div>
       </article>
     </div>
-    <div class="rail-scroll" aria-hidden="true"><div class="rail-bar"><span class="rail-thumb"></span></div></div>
-    <p class="rail-hint" data-i18n="rail.hint">横向滑动查看更多能力摘要 →</p>
   </div>
-</div>
+  <div class="hl-dots" data-hl-dots role="tablist" aria-label="Carousel navigation">
+    <button class="hl-dot on" type="button" role="tab" aria-label="1" aria-selected="true"></button>
+    <button class="hl-dot" type="button" role="tab" aria-label="2" aria-selected="false"></button>
+    <button class="hl-dot" type="button" role="tab" aria-label="3" aria-selected="false"></button>
+    <button class="hl-dot" type="button" role="tab" aria-label="4" aria-selected="false"></button>
+    <button class="hl-dot" type="button" role="tab" aria-label="5" aria-selected="false"></button>
+    <button class="hl-dot" type="button" role="tab" aria-label="6" aria-selected="false"></button>
+  </div>
+</section>
 <!-- ============ capabilities ============ -->
 <section class="chapter tone-white" id="capabilities">
   <div class="ch-in">
@@ -741,12 +871,6 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
         <a class="btn btn-ghost" href="#wb-specs" data-i18n="wb.btn3">看规格参数</a>
       </div>
     </div>
-    <figure class="prod-shot reveal">
-      <div class="frame">
-        <img src="assets/workbench-milestone.png" width="1600" height="1000" alt="iWorkBench 里程碑子项详情截图">
-      </div>
-      <figcaption class="shot-cap"><b data-i18n="wb.cap2.b">里程碑子项</b><span data-i18n="wb.cap2">：右侧详情里逐条推进子项，并可直接进入任务对话。</span></figcaption>
-    </figure>
   </div>
 </section>
 <div class="rail-block">
@@ -852,30 +976,43 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
     </div>
   </div>
 </section>
-<section class="chapter tone-white">
+<section class="chapter tone-dark">
   <div class="ch-in">
     <p class="kicker" data-i18n="wb.shot.kicker">真实界面</p>
     <h3 class="ch-title" data-i18n="wb.shot.title">界面就是交付物本身</h3>
     <p class="ch-sub"><span data-i18n="wb.shot.sub">以下截图均来自产品运行时的演示数据。</span></p>
   </div>
-  <div class="shell-wide" style="margin-top:72px">
-    <div class="shot-stack-full">
-      <figure class="shot-full">
-        <div class="frame">
-          <img src="assets/workbench-architecture.png" width="1600" height="1000" alt="iWorkBench 团队泳道架构图截图">
+  <div class="pv-sec">
+    <div class="pv" data-pv>
+      <div class="pv-grid">
+        <div class="pv-tabs" role="tablist" aria-label="iWorkBench 界面" aria-orientation="vertical">
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="wb.tab1.t">总览</span></span>
+          <span class="pv-body" data-i18n="wb.tab1.d">左侧是集合导航，主区域是项目总览与工作节点图谱，一屏看清整体进度与风险分布。</span>
+        </button>
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="wb.tab2.t">里程碑</span></span>
+          <span class="pv-body" data-i18n="wb.tab2.d">右侧详情逐条推进子项，验收结论与任务对话留在同一处，不用再翻聊天记录。</span>
+        </button>
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="wb.tab3.t">泳道架构图</span></span>
+          <span class="pv-body" data-i18n="wb.tab3.d">按成员分泳道排布工作节点，负载与阻塞同屏可见，谁被卡住一眼就能找到。</span>
+        </button>
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="wb.tab4.t">任务对话</span></span>
+          <span class="pv-body" data-i18n="wb.tab4.d">讨论贴着任务走，结论、发言人与时间都留在原处，上下文不随窗口关闭而消失。</span>
+        </button>
         </div>
-        <figcaption class="shot-cap"><b data-i18n="wb.cap3.b">泳道架构图</b><span data-i18n="wb.cap3">：按成员分泳道排布工作节点，负载与阻塞同屏可见。</span></figcaption>
-      </figure>
-      <figure class="shot-full">
-        <div class="frame">
-          <img src="assets/workbench-chat.png" width="1600" height="1000" alt="iWorkBench 任务对话窗口截图">
+        <div class="pv-stage">
+        <img class="pv-img" src="assets/workbench-overview.png" width="1279" height="800" alt="iWorkBench 总览仪表盘与工作节点图谱截图" loading="eager">
+        <img class="pv-img" src="assets/workbench-milestone.png" width="1279" height="800" alt="iWorkBench 里程碑子项详情截图" loading="eager">
+        <img class="pv-img" src="assets/workbench-architecture.png" width="1279" height="800" alt="iWorkBench 团队泳道架构图截图" loading="eager">
+        <img class="pv-img" src="assets/workbench-chat.png" width="1279" height="800" alt="iWorkBench 任务对话窗口截图" loading="eager">
         </div>
-        <figcaption class="shot-cap"><b data-i18n="wb.cap4.b">任务对话</b><span data-i18n="wb.cap4">：讨论贴着任务走，结论、发言人与时间都留在原处。</span></figcaption>
-      </figure>
+      </div>
     </div>
   </div>
 </section>
-<div class="seam seam-to-dark" aria-hidden="true"></div>
 <section class="chapter tone-dark" id="wb-arch">
   <div class="ch-in">
     <p class="kicker" data-i18n="wb.arch.kicker">技术架构</p>
@@ -955,12 +1092,6 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
         <a class="btn btn-ghost" href="#td-specs" data-i18n="td.btn3">看规格参数</a>
       </div>
     </div>
-    <figure class="prod-shot reveal shot-full p-phone" style="padding:0">
-      <div class="frame">
-        <img src="assets/destodo-main.png" width="848" height="1520" alt="iDeskTodo 待办主界面截图">
-      </div>
-      <figcaption class="shot-cap"><b data-i18n="td.cap.b">待办主界面</b><span data-i18n="td.cap">：左侧清单集合，主区域是待办列表，顶部即可发起导出。演示数据来自隔离演示环境。</span></figcaption>
-    </figure>
   </div>
 </section>
 <div class="rail-block">
@@ -1072,20 +1203,29 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
     <h3 class="ch-title" data-i18n="td.shot.title">导出与设置，都在同一套界面里</h3>
     <p class="ch-sub"><span data-i18n="td.shot.sub">以下截图均来自产品运行时的演示数据。</span></p>
   </div>
-  <div class="shell-wide" style="margin-top:72px">
-    <div class="shot-stack-full">
-      <figure class="shot-full p-export">
-        <div class="frame">
-          <img src="assets/destodo-export.png" width="972" height="1074" alt="iDeskTodo 导出设置面板截图">
+  <div class="pv-sec">
+    <div class="pv" data-pv>
+      <div class="pv-grid">
+        <div class="pv-tabs" role="tablist" aria-label="iDeskTodo 界面" aria-orientation="vertical">
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="td.tab1.t">主界面</span></span>
+          <span class="pv-body" data-i18n="td.tab1.d">左侧清单集合，主区域是待办列表，顶部即可发起导出，演示数据来自隔离演示环境。</span>
+        </button>
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="td.tab2.t">导出</span></span>
+          <span class="pv-body" data-i18n="td.tab2.d">选择导出范围与目标位置，导出后直接落到桌面的表格文件，不用手工再抄一遍。</span>
+        </button>
+        <button class="pv-tab" type="button" role="tab" aria-selected="false" aria-expanded="false">
+          <span class="pv-row"><span class="pv-plus" aria-hidden="true"></span><span data-i18n="td.tab3.t">设置</span></span>
+          <span class="pv-body" data-i18n="td.tab3.d">界面缩放、同步与外观选项集中在一页，改完立即生效，深浅色跟随系统。</span>
+        </button>
         </div>
-        <figcaption class="shot-cap"><b data-i18n="td.cap2.b">导出面板</b><span data-i18n="td.cap2">：选择导出范围与目标位置，导出后落到桌面。</span></figcaption>
-      </figure>
-      <figure class="shot-full p-settings">
-        <div class="frame">
-          <img src="assets/destodo-settings.png" width="1360" height="1936" alt="iDeskTodo 设置面板截图">
+        <div class="pv-stage pv-contain">
+        <img class="pv-img" src="assets/destodo-main.png" width="848" height="1520" alt="iDeskTodo 待办主界面截图" loading="eager">
+        <img class="pv-img" src="assets/destodo-export.png" width="972" height="1074" alt="iDeskTodo 导出设置面板截图" loading="eager">
+        <img class="pv-img" src="assets/destodo-settings.png" width="1360" height="1936" alt="iDeskTodo 设置面板截图" loading="eager">
         </div>
-        <figcaption class="shot-cap"><b data-i18n="td.cap3.b">设置面板</b><span data-i18n="td.cap3">：界面缩放、同步与外观选项集中在一页，改完立即生效。</span></figcaption>
-      </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1244,6 +1384,34 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
 /* ---- i18n dictionaries ---- */
 var DICT = {};
 DICT["zh-Hans"] = {
+"hl.head": "六项能力，一次刷完",
+"hl.link": "查看能力清单",
+"hl.1.t": "前端架构",
+"hl.1.d": "复杂交互、状态管理与性能预算，按设计与工程同一套规则落地。",
+"hl.2.t": "UI 设计",
+"hl.2.d": "版式、层级与动效在一次交付里定好，不用二次对齐像素。",
+"hl.3.t": "后端接口",
+"hl.3.d": "REST、SSE 与鉴权，接口契约先写清楚，再写实现。",
+"hl.4.t": "数据层",
+"hl.4.d": "建模、迁移与导出，数据边界与隔离从结构上定好。",
+"hl.5.t": "Python 脚本化",
+"hl.5.d": "把重复劳动写成工具链，验证、打包与巡检都能自动跑。",
+"hl.6.t": "工程交付",
+"hl.6.d": "从安装包到说明文档，交付到别人能直接用的那一步。",
+"wb.tab1.t": "总览",
+"wb.tab1.d": "左侧是集合导航，主区域是项目总览与工作节点图谱，一屏看清整体进度与风险分布。",
+"wb.tab2.t": "里程碑",
+"wb.tab2.d": "右侧详情逐条推进子项，验收结论与任务对话留在同一处，不用再翻聊天记录。",
+"wb.tab3.t": "泳道架构图",
+"wb.tab3.d": "按成员分泳道排布工作节点，负载与阻塞同屏可见，谁被卡住一眼就能找到。",
+"wb.tab4.t": "任务对话",
+"wb.tab4.d": "讨论贴着任务走，结论、发言人与时间都留在原处，上下文不随窗口关闭而消失。",
+"td.tab1.t": "主界面",
+"td.tab1.d": "左侧清单集合，主区域是待办列表，顶部即可发起导出，演示数据来自隔离演示环境。",
+"td.tab2.t": "导出",
+"td.tab2.d": "选择导出范围与目标位置，导出后直接落到桌面的表格文件，不用手工再抄一遍。",
+"td.tab3.t": "设置",
+"td.tab3.d": "界面缩放、同步与外观选项集中在一页，改完立即生效，深浅色跟随系统。",
 "nav.cap": "能力",
 "nav.services": "服务",
 "nav.process": "交付",
@@ -1257,20 +1425,6 @@ DICT["zh-Hans"] = {
 "hero.btn1": "查看作品案例",
 "hero.btn2": "了解我能做什么",
 "hero.cap": "iWorkBench 总览视图：左侧是集合导航，主区域是项目总览与工作节点图谱。截图来自隔离演示环境生成的演示数据。",
-"rail.head": "能力摘要",
-"rail.1.t": "前端与 UI 设计",
-"rail.1.d": "交互细节与视觉规则一起给",
-"rail.2.t": "后端接口",
-"rail.2.d": "REST、SSE、Webhook 与鉴权",
-"rail.3.t": "数据层",
-"rail.3.d": "建模、迁移、导出与隔离",
-"rail.4.t": "桌面端",
-"rail.4.d": "Electron 与 Java Swing 打包",
-"rail.5.t": "移动端",
-"rail.5.d": "Android 原生与局域网同步",
-"rail.6.t": "自动化脚本",
-"rail.6.d": "Python 工具链与验证流水",
-"rail.hint": "横向滑动查看更多能力摘要 →",
 "cap.kicker": "能力",
 "cap.title": "一个人能交付什么",
 "cap.sub1": "复杂前端、界面设计、后端接口、数据层与工程化。",
@@ -1497,8 +1651,6 @@ DICT["zh-Hans"] = {
 "td.btn1": "看核心功能",
 "td.btn2": "看技术架构",
 "td.btn3": "看规格参数",
-"td.cap.b": "待办主界面",
-"td.cap": "：左侧清单集合，主区域是待办列表，顶部即可发起导出。演示数据来自隔离演示环境。",
 "td.rail.head": "iDeskTodo 摘要",
 "td.rail.1.t": "双端同步",
 "td.rail.1.d": "桌面与手机同一份清单",
@@ -1553,10 +1705,6 @@ DICT["zh-Hans"] = {
 "td.shot.kicker": "真实界面",
 "td.shot.title": "导出与设置，都在同一套界面里",
 "td.shot.sub": "以下截图均来自产品运行时的演示数据。",
-"td.cap2.b": "导出面板",
-"td.cap2": "：选择导出范围与目标位置，导出后落到桌面。",
-"td.cap3.b": "设置面板",
-"td.cap3": "：界面缩放、同步与外观选项集中在一页，改完立即生效。",
 "td.arch.kicker": "技术架构",
 "td.arch.title": "两端直连，中间没有第三方",
 "td.arch.sub1": "桌面端 Java Swing，移动端 Android 原生。",
@@ -1644,10 +1792,38 @@ DICT["zh-Hans"] = {
 "ft.lang3": "English",
 "ft.note": "本页为 Anson 的个人能力推广手册，两款产品作为作品案例呈现；页面中的产品截图与演示数据均来自隔离演示环境，仅用于说明功能与实现方式，不构成商业要约。",
 "ft.copy": "© 2026 Anson 安森 · 独立开发者。保留所有权利。",
-"ft.made": "单文件页面 · 无外部依赖 · 简体中文 / 繁體中文 / English",
+"ft.made": "单文件页面 · 无外部依赖 · 简体中文 / 繁體中文 / English"
 };
 
 DICT["zh-Hant"] = {
+"hl.head": "六項能力，一次刷完",
+"hl.link": "查看能力清單",
+"hl.1.t": "前端架構",
+"hl.1.d": "複雜互動、狀態管理與效能預算，按設計與工程同一套規則落地。",
+"hl.2.t": "UI 設計",
+"hl.2.d": "版式、層級與動效在一次交付裡定好，不用二次對齊像素。",
+"hl.3.t": "後端介面",
+"hl.3.d": "REST、SSE 與驗證授權，介面契約先寫清楚，再寫實作。",
+"hl.4.t": "資料層",
+"hl.4.d": "建模、移轉與匯出，資料邊界與隔離從結構上定好。",
+"hl.5.t": "Python 腳本化",
+"hl.5.d": "把重複勞務寫成工具鏈，驗證、封裝與巡檢都能自動跑。",
+"hl.6.t": "工程交付",
+"hl.6.d": "從安裝包到說明文件，交付到別人能直接用的那一步。",
+"wb.tab1.t": "總覽",
+"wb.tab1.d": "左側是集合導覽，主區域是專案總覽與工作節點圖譜，一屏看清整體進度與風險分布。",
+"wb.tab2.t": "里程碑",
+"wb.tab2.d": "右側詳情逐條推進子項，驗收結論與任務對話留在同一處，不用再翻聊天紀錄。",
+"wb.tab3.t": "泳道架構圖",
+"wb.tab3.d": "按成員分泳道排布工作節點，負載與阻塞同屏可見，誰被卡住一眼就能找到。",
+"wb.tab4.t": "任務對話",
+"wb.tab4.d": "討論貼著任務走，結論、發言人與時間都留在原處，上下文不隨視窗關閉而消失。",
+"td.tab1.t": "主介面",
+"td.tab1.d": "左側清單集合，主區域是待辦列表，頂部即可發起匯出，示範資料來自隔離示範環境。",
+"td.tab2.t": "匯出",
+"td.tab2.d": "選擇匯出範圍與目標位置，匯出後直接落到桌面的表格檔案，不用手工再抄一遍。",
+"td.tab3.t": "設定",
+"td.tab3.d": "介面縮放、同步與外觀選項集中在一頁，改完立即生效，深淺色跟隨系統。",
 "nav.cap": "能力",
 "nav.services": "服務",
 "nav.process": "交付",
@@ -1661,20 +1837,6 @@ DICT["zh-Hant"] = {
 "hero.btn1": "查看作品案例",
 "hero.btn2": "了解我能做什麼",
 "hero.cap": "iWorkBench 總覽視圖：左側是集合導覽，主區域是專案總覽與工作節點圖譜。截圖來自隔離示範環境產生的示範資料。",
-"rail.head": "能力摘要",
-"rail.1.t": "前端與 UI 設計",
-"rail.1.d": "互動細節與視覺規則一起給",
-"rail.2.t": "後端介面",
-"rail.2.d": "REST、SSE、Webhook 與驗證授權",
-"rail.3.t": "資料層",
-"rail.3.d": "建模、移轉、匯出與隔離",
-"rail.4.t": "桌面端",
-"rail.4.d": "Electron 與 Java Swing 打包",
-"rail.5.t": "行動端",
-"rail.5.d": "Android 原生與區域網路同步",
-"rail.6.t": "自動化腳本",
-"rail.6.d": "Python 工具鏈與驗證流程",
-"rail.hint": "橫向滑動查看更多能力摘要 →",
 "cap.kicker": "能力",
 "cap.title": "一個人能交付什麼",
 "cap.sub1": "複雜前端、介面設計、後端介面、資料層與工程化。",
@@ -1901,8 +2063,6 @@ DICT["zh-Hant"] = {
 "td.btn1": "看核心功能",
 "td.btn2": "看技術架構",
 "td.btn3": "看規格參數",
-"td.cap.b": "待辦主介面",
-"td.cap": "：左側清單集合，主區域是待辦清單，頂部即可發起匯出。示範資料來自隔離示範環境。",
 "td.rail.head": "iDeskTodo 摘要",
 "td.rail.1.t": "雙端同步",
 "td.rail.1.d": "桌面與手機同一份清單",
@@ -1957,10 +2117,6 @@ DICT["zh-Hant"] = {
 "td.shot.kicker": "真實介面",
 "td.shot.title": "匯出與設定，都在同一套介面裡",
 "td.shot.sub": "以下截圖均來自產品執行時的示範資料。",
-"td.cap2.b": "匯出面板",
-"td.cap2": "：選擇匯出範圍與目標位置，匯出後落到桌面。",
-"td.cap3.b": "設定面板",
-"td.cap3": "：介面縮放、同步與外觀選項集中在一頁，改完立即生效。",
 "td.arch.kicker": "技術架構",
 "td.arch.title": "兩端直連，中間沒有第三方",
 "td.arch.sub1": "桌面端 Java Swing，行動端 Android 原生。",
@@ -2052,6 +2208,34 @@ DICT["zh-Hant"] = {
 };
 
 DICT["en"] = {
+"hl.head": "Six capabilities, one scroll",
+"hl.link": "See the capability matrix",
+"hl.1.t": "Front-end architecture",
+"hl.1.d": "Complex interaction, state management and performance budgets, delivered under one set of design and engineering rules.",
+"hl.2.t": "UI design",
+"hl.2.d": "Type scale, hierarchy and motion settled in one pass, so nothing needs a second pixel round.",
+"hl.3.t": "Back-end APIs",
+"hl.3.d": "REST, SSE and auth: the API contract is written down before the implementation.",
+"hl.4.t": "Data layer",
+"hl.4.d": "Modelling, migration and export; data boundaries and isolation settled structurally.",
+"hl.5.t": "Python automation",
+"hl.5.d": "Repetitive work turned into a toolchain: verification, packaging and checks all run by script.",
+"hl.6.t": "Engineering delivery",
+"hl.6.d": "From installer to documentation, delivered to the point where someone else can simply use it.",
+"wb.tab1.t": "Overview",
+"wb.tab1.d": "Collection navigation on the left, project overview and work-node graph in the main area, so progress and risk read at a glance.",
+"wb.tab2.t": "Milestones",
+"wb.tab2.d": "Sub-items advance in the right-hand detail view; acceptance notes and task threads stay in one place.",
+"wb.tab3.t": "Swimlane map",
+"wb.tab3.d": "Work nodes laid out per member lane, so load and blockers are visible on the same screen.",
+"wb.tab4.t": "Task threads",
+"wb.tab4.d": "Discussion follows the task; conclusions, authors and timestamps stay exactly where they happened.",
+"td.tab1.t": "Main window",
+"td.tab1.d": "To-do sets on the left, the list in the main area, export one click away at the top. Demo data from an isolated environment.",
+"td.tab2.t": "Export",
+"td.tab2.d": "Choose a range and a target location; the list lands directly as a spreadsheet on the desktop.",
+"td.tab3.t": "Settings",
+"td.tab3.d": "Scale, sync and appearance options on one page, effective immediately and following the system theme.",
 "nav.cap": "Capabilities",
 "nav.services": "Services",
 "nav.process": "Delivery",
@@ -2065,20 +2249,6 @@ DICT["en"] = {
 "hero.btn1": "See the case studies",
 "hero.btn2": "What I can build",
 "hero.cap": "iWorkBench overview: collection navigation on the left, project overview and the work-node graph in the main area. Screens captured from demo data generated in an isolated environment.",
-"rail.head": "Capability overview",
-"rail.1.t": "Front-end & UI design",
-"rail.1.d": "Interaction detail and visual rules, together",
-"rail.2.t": "Backend APIs",
-"rail.2.d": "REST, SSE, webhooks and auth",
-"rail.3.t": "Data layer",
-"rail.3.d": "Modelling, migration, export, isolation",
-"rail.4.t": "Desktop",
-"rail.4.d": "Electron and Java Swing packaging",
-"rail.5.t": "Mobile",
-"rail.5.d": "Native Android and LAN sync",
-"rail.6.t": "Automation",
-"rail.6.d": "Python tooling and verification runs",
-"rail.hint": "Swipe sideways for more capability cards →",
 "cap.kicker": "Capabilities",
 "cap.title": "What one person can deliver",
 "cap.sub1": "Complex front-end, interface design, backend APIs, data layer and engineering.",
@@ -2305,8 +2475,6 @@ DICT["en"] = {
 "td.btn1": "Core features",
 "td.btn2": "Architecture",
 "td.btn3": "Specifications",
-"td.cap.b": "Task list",
-"td.cap": ": list collections on the left, the task list in the main area, export available from the top. Demo data comes from an isolated demo environment.",
 "td.rail.head": "iDeskTodo at a glance",
 "td.rail.1.t": "Two-device sync",
 "td.rail.1.d": "Desktop and phone, one list",
@@ -2361,10 +2529,6 @@ DICT["en"] = {
 "td.shot.kicker": "Real interface",
 "td.shot.title": "Export and settings, in the same interface",
 "td.shot.sub": "All screenshots below show demo data from the running product.",
-"td.cap2.b": "Export panel",
-"td.cap2": ": choose the export range and destination, and the file lands on the desktop.",
-"td.cap3.b": "Settings panel",
-"td.cap3": ": interface scaling, sync and appearance options on one page, applied immediately.",
 "td.arch.kicker": "Architecture",
 "td.arch.title": "Two ends, nothing in between",
 "td.arch.sub1": "Java Swing on desktop, native Android on mobile.",
@@ -2582,6 +2746,107 @@ function railStateAll() {
 }
 window.addEventListener("resize", railStateAll);
 railStateAll();
+
+/* ---------- v6: Apple-style highlights carousel (module A) ---------- */
+(function () {
+  var rail = document.querySelector("[data-hl]");
+  if (!rail) return;
+  var cards = [].slice.call(rail.querySelectorAll(".hl-card"));
+  var dots = [].slice.call(document.querySelectorAll("[data-hl-dots] .hl-dot"));
+  if (!cards.length) return;
+  var raf = null;
+
+  function padLeft() {
+    var cs = window.getComputedStyle(rail);
+    return parseFloat(cs.paddingLeft) || 0;
+  }
+  function maxScroll() { return Math.max(0, rail.scrollWidth - rail.clientWidth); }
+  function cardLeft(i) { return cards[i].getBoundingClientRect().left - rail.getBoundingClientRect().left; }
+  function targetFor(i) {
+    var t = rail.scrollLeft + cardLeft(i) - padLeft();
+    return Math.max(0, Math.min(maxScroll(), t));
+  }
+  function nearest() {
+    var base = padLeft(), best = 0, bd = 1e9;
+    for (var i = 0; i < cards.length; i++) {
+      var d = Math.abs(cardLeft(i) - base);
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+  function setDot(i) {
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle("on", k === i);
+      dots[k].setAttribute("aria-selected", k === i ? "true" : "false");
+    }
+  }
+  function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+  function goTo(i, dur) {
+    var from = rail.scrollLeft;
+    var to = targetFor(i);
+    var dist = to - from;
+    if (!dur) { rail.scrollLeft = to; setDot(nearest()); return; }
+    var t0 = 0;
+    if (raf) cancelAnimationFrame(raf);
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      rail.scrollLeft = from + dist * easeInOut(p);
+      if (p < 1) raf = requestAnimationFrame(frame);
+      else { raf = null; setDot(nearest()); }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  rail.addEventListener("scroll", function () { setDot(nearest()); }, { passive: true });
+  for (var i = 0; i < cards.length; i++) {
+    (function (idx) {
+      cards[idx].addEventListener("click", function () {
+        if (nearest() !== idx) goTo(idx, 900);
+      });
+      cards[idx].addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+          ev.preventDefault();
+          goTo(idx, 900);
+        }
+      });
+    })(i);
+  }
+  for (var d = 0; d < dots.length; d++) {
+    (function (idx) {
+      dots[idx].addEventListener("click", function () { goTo(idx, 900); });
+    })(d);
+  }
+  window.addEventListener("resize", function () { goTo(nearest(), 0); });
+  setDot(nearest());
+})();
+
+/* ---------- v6: product viewer, tab-linked big image (module B) ---------- */
+(function () {
+  var roots = document.querySelectorAll("[data-pv]");
+  for (var v = 0; v < roots.length; v++) {
+    (function (root) {
+      var tabs = [].slice.call(root.querySelectorAll(".pv-tab"));
+      var imgs = [].slice.call(root.querySelectorAll(".pv-img"));
+      if (!tabs.length || !imgs.length) return;
+      function act(i) {
+        for (var k = 0; k < tabs.length; k++) {
+          var on = k === i;
+          tabs[k].classList.toggle("on", on);
+          tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+          tabs[k].setAttribute("aria-expanded", on ? "true" : "false");
+        }
+        for (var m = 0; m < imgs.length; m++) imgs[m].classList.toggle("on", m === i);
+      }
+      for (var i = 0; i < tabs.length; i++) {
+        (function (idx) {
+          tabs[i].addEventListener("click", function () { act(idx); });
+        })(i);
+      }
+      act(0);
+    })(roots[v]);
+  }
+})();
 
 applyLang(lang);
 })();
