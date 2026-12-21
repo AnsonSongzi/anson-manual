@@ -341,6 +341,11 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:0}
   transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+/* ---------- v8: scroll rise-in ---------- */
+.js-rise .rise:not(.rise-done){opacity:0;transform:translate3d(0,var(--rise-y,48px),0)}
+@media (max-width:734px){.js-rise .rise:not(.rise-done){--rise-y:24px}}
+@media (prefers-reduced-motion:reduce){.js-rise .rise:not(.rise-done){opacity:1;transform:none}}
+@media print{.js-rise .rise:not(.rise-done){opacity:1!important;transform:none!important}}
 /* ---------- responsive ---------- */
 @media (max-width:1068px){
   .shell-wide{padding:0 20px}
@@ -733,7 +738,7 @@ sup.fn{font-size:.66em;line-height:0;vertical-align:super;color:var(--blue);marg
       <a class="btn btn-ghost" href="#capabilities" data-i18n="hero.btn2">了解我能做什么</a>
     </div>
   </div>
-  <figure class="hero-visual reveal">
+  <figure class="hero-visual">
     <div class="frame">
       <img src="assets/workbench-overview.png" width="1279" height="800" alt="iWorkBench 总览仪表盘与工作节点图谱截图" loading="eager">
     </div>
@@ -3367,6 +3372,141 @@ railStateAll();
 })();
 
 applyLang(lang);
+})();
+</script>
+<script>
+/* ---------- v8: 全局滚动渐入（真实 IntersectionObserver，只播一次） ---------- */
+(function () {
+  var smallQ = window.matchMedia("(max-width: 734px)");
+  var reduceQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceQ.matches) return;
+  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
+
+  var root = document.documentElement;
+  root.classList.add("js-rise");
+
+  var STEP = 80, CAP = 480, DUR = 850;
+  var SEQ_SEL = "p.kicker,h2,h3,p.ch-sub,p.ch-body,.btn-row,.prod-badge,.prod-slogan,.prod-desc,.nhead,p.small,.hl-link";
+  var SEQ_BOX = [".ch-in", ".hero-in", ".ct-hero", ".wi-in", ".hl-head", ".notes"];
+  var CLUSTERS = [".matrix", ".fgrid", ".stats", "ol.flow", ".spec-list", ".ct-steps", ".ct-links", ".pv-grid", ".notes ol"];
+  var SINGLES = [".ct-head", ".ct-tpl", ".arc", "p.ct-hint"];
+  var marked = [];
+
+  function mark(el, delay) {
+    if (!el || el.nodeType !== 1) return;
+    if (el.classList.contains("rise")) return;
+    if (marked.indexOf(el) >= 0) return;
+    var p = el.parentElement;
+    while (p) { if (p.classList && p.classList.contains("rise")) return; p = p.parentElement; }
+    el.classList.add("rise");
+    el.setAttribute("data-rd", String(Math.min(delay, CAP)));
+    marked.push(el);
+  }
+
+  function each(sel, fn) {
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) fn(list[i]);
+  }
+
+  try {
+    /* 1) 章节标题层：同一个标题容器内，kicker→标题→副标题→正文→按钮 依次错落 */
+    for (var a = 0; a < SEQ_BOX.length; a++) {
+      each(SEQ_BOX[a], function (box) {
+        if (box.closest(".hero")) return;
+        var kids = [].slice.call(box.children), n = 0;
+        for (var k = 0; k < kids.length; k++) {
+          var kid = kids[k];
+          if (!kid.matches(SEQ_SEL)) continue;
+          if (kid.closest(".arc") || kid.closest(".pv")) continue;
+          mark(kid, n * STEP); n++;
+        }
+      });
+    }
+    /* 2) 卡片组 / 列表 / 规格行：同组内依次延迟 */
+    for (var b = 0; b < CLUSTERS.length; b++) {
+      each(CLUSTERS[b], function (box) {
+        if (box.closest(".hero")) return;
+        var kids = [].slice.call(box.children), n = 0;
+        for (var k = 0; k < kids.length; k++) { mark(kids[k], n * STEP); n++; }
+      });
+    }
+    /* 3) 单块容器 */
+    for (var c = 0; c < SINGLES.length; c++) {
+      each(SINGLES[c], function (el) { if (!el.closest(".hero")) mark(el, 0); });
+    }
+  } catch (e) {
+    for (var z = 0; z < marked.length; z++) marked[z].classList.add("rise-done");
+    root.classList.remove("js-rise");
+    return;
+  }
+
+  if (!marked.length) return;
+
+  function shiftY() { return smallQ.matches ? 24 : 48; }
+
+  var pending = marked.slice();
+
+  function play(el) {
+    if (!el || el.getAttribute("data-rdone") === "1") return;
+    el.setAttribute("data-rdone", "1");
+    var pi = pending.indexOf(el);
+    if (pi >= 0) pending.splice(pi, 1);
+    var d = parseInt(el.getAttribute("data-rd") || "0", 10) || 0;
+    var anim;
+    try {
+      anim = el.animate(
+        [{ opacity: 0, transform: "translate3d(0," + shiftY() + "px,0)" },
+         { opacity: 1, transform: "translate3d(0,0,0)" }],
+        { duration: DUR, delay: d, easing: "cubic-bezier(.16,.84,.44,1)", fill: "both" }
+      );
+    } catch (err) { el.classList.add("rise-done"); return; }
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      el.classList.add("rise-done");
+      try { anim.cancel(); } catch (e2) {}
+    }
+    anim.onfinish = finish;
+    window.setTimeout(finish, d + DUR + 140);
+  }
+
+  var io = null;
+  function sweep() {
+    if (!pending.length) return;
+    var line = window.innerHeight * 0.92 + 1;
+    for (var i = pending.length - 1; i >= 0; i--) {
+      var el = pending[i], r = el.getBoundingClientRect();
+      if (r.top < line) {
+        if (io) { try { io.unobserve(el); } catch (e0) {} }
+        play(el);
+      }
+    }
+    if (!pending.length) window.removeEventListener("scroll", onScroll);
+  }
+  var rafId = 0;
+  function onScroll() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame ? window.requestAnimationFrame(function () { rafId = 0; sweep(); }) : (window.setTimeout(function () { rafId = 0; sweep(); }, 80));
+  }
+
+  try {
+    io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en.isIntersecting) continue;
+        try { io.unobserve(en.target); } catch (e1) {}
+        play(en.target);
+      }
+      sweep();
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.02 });
+    for (var m = 0; m < marked.length; m++) io.observe(marked[m]);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    sweep();
+  } catch (e3) {
+    for (var y = 0; y < marked.length; y++) marked[y].classList.add("rise-done");
+    root.classList.remove("js-rise");
+  }
 })();
 </script>
 </body>
